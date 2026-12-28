@@ -113,7 +113,28 @@ def main() -> int:
             "as_of": data.get("as_of"),
         },
     }
-    (ROOT / "data" / "source.json").write_text(
+    meta_path = ROOT / "data" / "source.json"
+    existing = None
+    if meta_path.exists():
+        try:
+            existing = json.loads(meta_path.read_text(encoding="utf-8"))
+        except Exception:
+            existing = None
+    if (
+        existing
+        and existing.get("schema") == meta["schema"]
+        and existing.get("published_index_sha256") == meta["published_index_sha256"]
+        and existing.get("published_leaderboard_sha256") == meta["published_leaderboard_sha256"]
+        and existing.get("source_leaderboard_sha256") == meta["source_leaderboard_sha256"]
+        and existing.get("coverage") == meta["coverage"]
+    ):
+        meta = existing
+        meta_path.write_text(
+            json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
+        )
+        print("unchanged", json.dumps(meta["coverage"], ensure_ascii=False))
+        return 0
+    meta_path.write_text(
         json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     print(json.dumps(meta["coverage"], ensure_ascii=False))
