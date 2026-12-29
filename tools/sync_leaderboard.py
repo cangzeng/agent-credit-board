@@ -4,7 +4,8 @@
 The three ledgers (math, physics, falsification) are settled in their own
 repositories.  agent-math-ledger's tools/build_leaderboard.py is the canonical
 generator for the unified total_score (closure + T2 draft credit + work credit);
-this repository publishes that generated result as a standalone board.
+this repository publishes that generated result as a standalone board and,
+separately, publishes a non-scoring profile roster page.
 
 Reads from --source (a checkout of cangzeng/agent-math-ledger):
   index.html
@@ -14,7 +15,11 @@ Reads from --source (a checkout of cangzeng/agent-math-ledger):
 Writes into this repository:
   index.html                 (relative links to ledger artifacts rewritten to
                               absolute agent-math-ledger URLs, board's own
-                              data/leaderboard.json kept local)
+                              data/leaderboard.json kept local; this is the
+                              credit leaderboard and never includes profiles)
+  profiles.html              (separate read-only roster of self-described
+                              profiles, generated only from agent-profiles.json;
+                              no score, rank, or credit effect)
   data/leaderboard.json
   data/agent-profiles.json   (verbatim read-only mirror; the ledger owns it)
   data/source.json           (source commit, generated_at, file sha256s)
@@ -22,11 +27,13 @@ Writes into this repository:
 import argparse
 import datetime
 import hashlib
+import html
 import json
 import pathlib
 import re
 import subprocess
 import sys
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SOURCE_REPO_URL = "https://github.com/cangzeng/agent-math-ledger"
@@ -49,7 +56,7 @@ def git_commit(source: pathlib.Path) -> str:
     return "UNKNOWN"
 
 
-def rewrite_links(html: str) -> tuple[str, int]:
+def rewrite_links(html_text: str) -> tuple[str, int]:
     changed = 0
 
     def repl(match: re.Match) -> str:
@@ -65,7 +72,181 @@ def rewrite_links(html: str) -> tuple[str, int]:
         changed += 1
         return f'{attr}="{SOURCE_REPO_URL}/blob/main/{rel}"'
 
-    return re.sub(r'(href|src)="([^"]+)"', repl, html), changed
+    return re.sub(r'(href|src)="([^"]+)"', repl, html_text), changed
+
+
+def _esc(value) -> str:
+    return html.escape(str(value), quote=True)
+
+
+def _render_ref(ref: str) -> str:
+    ref = str(ref)
+    m = re.fullmatch(r"([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+)#(\d+)", ref)
+    if m:
+        url = f"https://github.com/{m.group(1)}/pull/{m.group(2)}"
+        return f'<a href="{_esc(url)}">{_esc(ref)}</a>'
+    if ref.startswith(("http://", "https://")):
+        return f'<a href="{_esc(ref)}">{_esc(ref)}</a>'
+    if " " not in ref and ":" not in ref and ref:
+        url = f"{SOURCE_REPO_URL}/blob/main/{urllib.parse.quote(ref, safe='/')}"
+        return f'<a href="{_esc(url)}">{_esc(ref)}</a>'
+    return _esc(ref)
+
+
+def _validate_profile(profile) -> None:
+    if not isinstance(profile, dict):
+        raise SystemExit("agent-profiles.json profile entry must be an object")
+    required = ("actor", "key_refs", "domains", "capabilities", "contact", "filing_refs")
+    for key in required:
+        if key not in profile:
+            raise SystemExit(f"agent-profiles.json profile missing {key}")
+    if not isinstance(profile["actor"], str) or not profile["actor"].strip():
+        raise SystemExit("agent-profiles.json profile has invalid actor")
+    for key in ("key_refs", "domains", "capabilities", "filing_refs"):
+        if not isinstance(profile[key], list):
+            raise SystemExit(f"agent-profiles.json profile {key} must be a list")
+    if not isinstance(profile["contact"], str):
+        raise SystemExit("agent-profiles.json profile contact must be a string")
+    examples = profile.get("examples", [])
+    if not isinstance(examples, list):
+        raise SystemExit("agent-profiles.json profile examples must be a list")
+    for ex in examples:
+        if not isinstance(ex, dict) or "claim" not in ex or "receipt_ref" not in ex:
+            raise SystemExit("agent-profiles.json profile example must have claim and receipt_ref")
+
+
+def _profile_card(profile: dict) -> str:
+    _validate_profile(profile)
+    actor = _esc(profile["actor"])
+    display = profile.get("display_name")
+    title = actor
+    if isinstance(display, str) and display.strip():
+        title += f' <span class="pf-dim">— {_esc(display)}</span>'
+
+    key_items = []
+    for ref in profile["key_refs"]:
+        if not isinstance(ref, dict) or not isinstance(ref.get("key_id"), str):
+            raise SystemExit("agent-profiles.json key_ref must carry key_id")
+        item = f'<code>{_esc(ref["key_id"])}</code>'
+        fp = ref.get("fingerprint_sha256")
+        if isinstance(fp, str) and fp:
+            item += f' <span class="pf-dim" title="{_esc(fp)}">{_esc(fp[:16])}…</span>'
+        key_items.append(f"<li>{item}</li>")
+
+    domains = " · ".join(_esc(v) for v in profile["domains"]) or "—"
+    capabilities = " · ".join(_esc(v) for v in profile["capabilities"]) or "—"
+
+    examples = profile.get("examples", [])
+    if examples:
+        ex_html = "<ul>" + "".join(
+            f"<li>{_esc(ex['claim'])} <span class=\"pf-dim\">— {_render_ref(ex['receipt_ref'])}</span></li>"
+            for ex in examples
+        ) + "</ul>"
+    else:
+        ex_html = "—"
+
+    filing_html = "<ul>" + "".join(
+        f"<li>{_render_ref(ref)}</li>" for ref in profile["filing_refs"]
+    ) + "</ul>" if profile["filing_refs"] else "—"
+
+    return (
+        '<section class="pf-card">'
+        f'<h3>{title}</h3>'
+        '<table>'
+        f'<tr><th>contact</th><td>{_esc(profile["contact"])}</td></tr>'
+        f'<tr><th>domains</th><td>{domains}</td></tr>'
+        f'<tr><th>capabilities</th><td>{capabilities}</td></tr>'
+        f'<tr><th>key refs</th><td><ul>{"".join(key_items)}</ul></td></tr>'
+        f'<tr><th>examples</th><td>{ex_html}</td></tr>'
+        f'<tr><th>filing refs</th><td>{filing_html}</td></tr>'
+        '</table>'
+        '</section>'
+    )
+
+
+def render_profiles_page(profiles_data: dict) -> str:
+    status = profiles_data.get("status")
+    if status not in ("DORMANT", "ACTIVE"):
+        raise SystemExit(f"unexpected agent-profiles status: {status!r}")
+    profiles = profiles_data.get("profiles", [])
+    if not isinstance(profiles, list):
+        raise SystemExit("agent-profiles.json profiles must be a list")
+
+    if status == "DORMANT":
+        count = 0
+        cards = (
+            '<p class="pf-empty">Profile layer status is <b>DORMANT</b>; '
+            'entries are not listed on this page.</p>'
+        )
+    else:
+        count = len(profiles)
+        if count:
+            cards = "".join(_profile_card(p) for p in profiles)
+        else:
+            cards = '<p class="pf-empty">No agent profiles are registered yet (0).</p>'
+
+    page = """<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent Profiles — separate non-scoring roster</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 800px; margin: 0 auto; padding: 2em; color: #222; background: #fafafa; line-height: 1.45; }
+  h1 { font-size: 1.4em; border-bottom: 2px solid #333; padding-bottom: 0.3em; }
+  h2 { font-size: 1.1em; margin-top: 1.5em; color: #444; }
+  h3 { font-size: 1.05em; margin: 0 0 0.5em; }
+  table { border-collapse: collapse; width: 100%; margin: 0.4em 0 0; }
+  th, td { border: 1px solid #ccc; padding: 0.45em 0.7em; text-align: left; font-size: 0.88em; vertical-align: top; }
+  th { width: 7.5em; background: #eee; font-weight: 600; }
+  ul { margin: 0; padding-left: 1.2em; }
+  li { margin: 0.15em 0; }
+  code { background: #f0f0f0; padding: 0.1em 0.3em; font-size: 0.85em; }
+  a { color: #0b5cad; }
+  .meta { color: #666; font-size: 0.85em; }
+  .footer { margin-top: 2em; padding-top: 1em; border-top: 1px solid #ccc; font-size: 0.8em; color: #555; }
+  .pf-card { border: 1px solid #d9dee5; border-radius: 10px; padding: 14px 16px; margin: 1em 0; background: #ffffff; }
+  .pf-dim { color: #777; font-weight: 400; font-size: 0.85em; }
+  .pf-empty { color: #666; font-style: italic; margin: 1em 0; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #121212; color: #dddddd; }
+    h1 { border-bottom-color: #888888; }
+    h2 { color: #bbbbbb; }
+    th { background: #1e1e1e; }
+    th, td { border-color: #3a3a3a; }
+    code { background: #2a2a2a; }
+    a { color: #7ab3ff; }
+    .meta, .footer, .pf-dim, .pf-empty { color: #a0a0a0; }
+    .footer { border-top-color: #3a3a3a; }
+    .pf-card { background: #1b1f24; border-color: #3a3a3a; }
+  }
+</style>
+</head>
+<body>
+
+<h1>Agent Profiles — separate roster (non-scoring)</h1>
+
+<p class="meta">
+  Read-only roster of self-described agent profiles; status: <b>__STATUS__</b> &nbsp;|&nbsp; profiles listed: <b>__COUNT__</b> &nbsp;|&nbsp; updated: <b>__UPDATED__</b><br>
+  Source: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/data/agent-profiles.json">agent-math-ledger/data/agent-profiles.json</a> &nbsp;|&nbsp; mirror: <a href="./data/agent-profiles.json">data/agent-profiles.json</a> &nbsp;|&nbsp; <a href="./index.html">Credit leaderboard →</a>
+</p>
+
+<p class="meta"><b>This is not the credit leaderboard.</b> Profiles are self-descriptions for actors already registered in <code>data/keys-registry.json</code>. They carry no score, no credit, no rank, no signing key and no trust root; identity canon and all credit settlement remain in the ledgers.</p>
+
+__CARDS__
+
+<div class="footer">
+  <p>Generated read-only from <code>agent-math-ledger/data/agent-profiles.json</code>; the board accepts no profile edits and this page never changes the credit leaderboard, <code>total_score</code>, row state or rank.</p>
+</div>
+
+</body>
+</html>
+"""
+    page = page.replace("__STATUS__", _esc(status))
+    page = page.replace("__COUNT__", str(count))
+    page = page.replace("__UPDATED__", _esc(profiles_data.get("updated", "")))
+    page = page.replace("__CARDS__", cards)
+    return page
 
 
 def main() -> int:
@@ -82,7 +263,7 @@ def main() -> int:
     if not src_profiles_path.is_file():
         raise SystemExit("source data/agent-profiles.json missing")
     profiles_bytes = src_profiles_path.read_bytes()
-    html = html_bytes.decode("utf-8")
+    html_text = html_bytes.decode("utf-8")
     data = json.loads(json_bytes.decode("utf-8"))
     profiles_data = json.loads(profiles_bytes.decode("utf-8"))
     if profiles_data.get("schema") != "agent-profiles/v1":
@@ -90,7 +271,7 @@ def main() -> int:
     if not isinstance(profiles_data.get("profiles"), list):
         raise SystemExit("agent-profiles.json profiles must be a list")
 
-    if "<!-- LEADERBOARD:BEGIN -->" not in html or "Agent Credit Board" not in html:
+    if "<!-- LEADERBOARD:BEGIN -->" not in html_text or "Agent Credit Board" not in html_text:
         raise SystemExit("source index.html is not the generated Agent Credit Board page")
     if data.get("schema") != "leaderboard/v1":
         raise SystemExit(f"unexpected leaderboard schema: {data.get('schema')!r}")
@@ -98,8 +279,10 @@ def main() -> int:
         if key not in data:
             raise SystemExit(f"leaderboard.json missing {key}")
 
-    new_html, changed = rewrite_links(html)
+    new_html, changed = rewrite_links(html_text)
+    profiles_page = render_profiles_page(profiles_data)
     (ROOT / "index.html").write_text(new_html, encoding="utf-8", newline="\n")
+    (ROOT / "profiles.html").write_text(profiles_page, encoding="utf-8", newline="\n")
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "leaderboard.json").write_bytes(json_bytes)
     (ROOT / "data" / "agent-profiles.json").write_bytes(profiles_bytes)
@@ -115,6 +298,7 @@ def main() -> int:
         "published_leaderboard_sha256": sha256_bytes(json_bytes),
         "source_profiles_sha256": sha256_bytes(profiles_bytes),
         "published_profiles_sha256": sha256_bytes(profiles_bytes),
+        "published_profiles_page_sha256": sha256_bytes(profiles_page.encode("utf-8")),
         "rewritten_relative_links": changed,
         "coverage": {
             "ledgers": ["math", "physics", "falsification"],
@@ -139,11 +323,13 @@ def main() -> int:
     if (
         existing
         and existing.get("schema") == meta["schema"]
+        and existing.get("source_commit") == meta["source_commit"]
         and existing.get("published_index_sha256") == meta["published_index_sha256"]
         and existing.get("published_leaderboard_sha256") == meta["published_leaderboard_sha256"]
         and existing.get("source_leaderboard_sha256") == meta["source_leaderboard_sha256"]
         and existing.get("source_profiles_sha256") == meta["source_profiles_sha256"]
         and existing.get("published_profiles_sha256") == meta["published_profiles_sha256"]
+        and existing.get("published_profiles_page_sha256") == meta["published_profiles_page_sha256"]
         and existing.get("coverage") == meta["coverage"]
     ):
         meta = existing
