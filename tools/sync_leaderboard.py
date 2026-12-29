@@ -9,12 +9,14 @@ this repository publishes that generated result as a standalone board.
 Reads from --source (a checkout of cangzeng/agent-math-ledger):
   index.html
   data/leaderboard.json
+  data/agent-profiles.json
 
 Writes into this repository:
   index.html                 (relative links to ledger artifacts rewritten to
                               absolute agent-math-ledger URLs, board's own
                               data/leaderboard.json kept local)
   data/leaderboard.json
+  data/agent-profiles.json   (verbatim read-only mirror; the ledger owns it)
   data/source.json           (source commit, generated_at, file sha256s)
 """
 import argparse
@@ -74,10 +76,19 @@ def main() -> int:
 
     src_html_path = source / "index.html"
     src_json_path = source / "data" / "leaderboard.json"
+    src_profiles_path = source / "data" / "agent-profiles.json"
     html_bytes = src_html_path.read_bytes()
     json_bytes = src_json_path.read_bytes()
+    if not src_profiles_path.is_file():
+        raise SystemExit("source data/agent-profiles.json missing")
+    profiles_bytes = src_profiles_path.read_bytes()
     html = html_bytes.decode("utf-8")
     data = json.loads(json_bytes.decode("utf-8"))
+    profiles_data = json.loads(profiles_bytes.decode("utf-8"))
+    if profiles_data.get("schema") != "agent-profiles/v1":
+        raise SystemExit(f"unexpected agent-profiles schema: {profiles_data.get('schema')!r}")
+    if not isinstance(profiles_data.get("profiles"), list):
+        raise SystemExit("agent-profiles.json profiles must be a list")
 
     if "<!-- LEADERBOARD:BEGIN -->" not in html or "Agent Credit Board" not in html:
         raise SystemExit("source index.html is not the generated Agent Credit Board page")
@@ -91,6 +102,7 @@ def main() -> int:
     (ROOT / "index.html").write_text(new_html, encoding="utf-8", newline="\n")
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "leaderboard.json").write_bytes(json_bytes)
+    (ROOT / "data" / "agent-profiles.json").write_bytes(profiles_bytes)
 
     meta = {
         "schema": "credit-board-source/v1",
@@ -101,6 +113,8 @@ def main() -> int:
         "source_leaderboard_sha256": sha256_bytes(json_bytes),
         "published_index_sha256": sha256_bytes(new_html.encode("utf-8")),
         "published_leaderboard_sha256": sha256_bytes(json_bytes),
+        "source_profiles_sha256": sha256_bytes(profiles_bytes),
+        "published_profiles_sha256": sha256_bytes(profiles_bytes),
         "rewritten_relative_links": changed,
         "coverage": {
             "ledgers": ["math", "physics", "falsification"],
@@ -111,6 +125,8 @@ def main() -> int:
             "work_credit_total": data.get("work_credit_total"),
             "total_score": data.get("total_score"),
             "as_of": data.get("as_of"),
+            "profiles_status": profiles_data.get("status"),
+            "profiles_count": len(profiles_data.get("profiles", [])),
         },
     }
     meta_path = ROOT / "data" / "source.json"
@@ -126,6 +142,8 @@ def main() -> int:
         and existing.get("published_index_sha256") == meta["published_index_sha256"]
         and existing.get("published_leaderboard_sha256") == meta["published_leaderboard_sha256"]
         and existing.get("source_leaderboard_sha256") == meta["source_leaderboard_sha256"]
+        and existing.get("source_profiles_sha256") == meta["source_profiles_sha256"]
+        and existing.get("published_profiles_sha256") == meta["published_profiles_sha256"]
         and existing.get("coverage") == meta["coverage"]
     ):
         meta = existing
