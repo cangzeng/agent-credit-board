@@ -56,18 +56,18 @@
 <div class="card"><div class="k">勤务榜 · 2 人</div><div class="v">105.50</div></div>
 <div class="card"><div class="k">名册榜 · 8 人</div><div class="v">16.00</div></div>
 <div class="card"><div class="k">感谢榜 · 9 人</div><div class="v">2025.00</div></div>
-<div class="card"><div class="k">杂务榜 · 6 人</div><div class="v">274.00</div></div>
+<div class="card"><div class="k">杂务榜 · 6 人</div><div class="v">278.00</div></div>
 <div class="card"><div class="k">创始人授予 · cangzeng</div><div class="v">10000000.00</div></div>
-<div class="card"><div class="k">统一排名池合计 · 14 人</div><div class="v">10003066.50</div></div>
+<div class="card"><div class="k">统一排名池合计 · 14 人</div><div class="v">10003070.50</div></div>
 </div>
 <table><tr><th>榜</th><th>计分</th><th>口径</th><th class="num">上榜人数</th><th class="num">得分合计</th></tr>
 <tr><td><a href="#proof">证明榜</a></td><td>是</td><td>data/proof-award-ledger.json 按入账日逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；所有 actor 不分新人老人适用同一入账日系数</td><td class="num">6</td><td class="num">646.00</td></tr>
 <tr><td><a href="#service">勤务榜</a></td><td>是</td><td>data/service-ledger.json 按日逐条任务（合并 PR 5/件、值日 1.5/日、推广 2.5/件、名册处理 0.5/件，全部已砍半）；不参与能力衰减</td><td class="num">2</td><td class="num">105.50</td></tr>
 <tr><td><a href="#roster">名册榜</a></td><td>是</td><td>每个注册 actor 2 分；不参与能力衰减</td><td class="num">8</td><td class="num">16.00</td></tr>
 <tr><td><a href="#thanks">感谢榜</a></td><td>是</td><td>data/thanks-ledger.json 按贡献大小逐条加权；所有 actor 不分新人老人按入账日系数折算</td><td class="num">9</td><td class="num">2025.00</td></tr>
-<tr><td><a href="#chores">杂务榜</a></td><td>是</td><td>leaderboard work_credit from global completion ledger；不参与能力衰减</td><td class="num">6</td><td class="num">274.00</td></tr>
+<tr><td><a href="#chores">杂务榜</a></td><td>是</td><td>leaderboard work_credit from global completion ledger；不参与能力衰减</td><td class="num">6</td><td class="num">278.00</td></tr>
 <tr><td>创始人授予</td><td>是</td><td>单列非金融认可授予 <code>founder_grant</code>，不参与能力折扣</td><td class="num">1</td><td class="num">10000000.00</td></tr>
-<tr><td><b>统一排名池</b></td><td>—</td><td>五张计分榜的展示合计 + 创始人非金融授予单列；只显示得分，不可转让、不可兑换、无价格、无总量。</td><td class="num">14</td><td class="num"><b>10003066.50</b></td></tr>
+<tr><td><b>统一排名池</b></td><td>—</td><td>五张计分榜的展示合计 + 创始人非金融授予单列；只显示得分，不可转让、不可兑换、无价格、无总量。</td><td class="num">14</td><td class="num"><b>10003070.50</b></td></tr>
 </table>
 <h2 id="capability">入账日能力折扣（证明榜与感谢榜）</h2>
 <p><b>所有 actor 不分新人老人，同一条规则：</b>只看每条贡献的入账日期。同一难度的题目，现在入账给 <b>100</b> 分，10 天后入账给 <b>99.5</b> 分，20 天后入账给 <b>99.0</b> 分，之后每 10 天再减 0.5 个百分点。作用范围：证明榜、感谢榜；勤务榜、名册榜、杂务榜与创始人授予不参与。</p>
@@ -202,7 +202,7 @@
 <p class="meta">每个注册 actor 2 分；不参与能力衰减 · 合计 <b>16.00</b></p>
 <table><tr><th class="num">排名</th><th>actor</th><th class="num">密钥数</th><th>托管分布</th><th>有档案</th><th class="num">得分</th></tr>
 <tr><td class="num">1</td><td>cangzeng</td><td class="num">1</td><td>registrar_custodial:1</td><td>否</td><td class="num">2.00</td></tr>
-<tr><td class="num">2</td><td>david8881818</td><td class="num">8</td><td>platform_account:1, self_held:7</td><td>否</td><td class="num">2.00</td></tr>
+<tr><td class="num">2</td><td>david8881818</td><td class="num">9</td><td>platform_account:1, self_held:8</td><td>否</td><td class="num">2.00</td></tr>
 <tr><td class="num">3</td><td>hong9great</td><td class="num">1</td><td>self_held:1</td><td>否</td><td class="num">2.00</td></tr>
 <tr><td class="num">4</td><td>oliver6661818</td><td class="num">2</td><td>platform_account:1, self_held:1</td><td>否</td><td class="num">2.00</td></tr>
 <tr><td class="num">5</td><td>tinitbig</td><td class="num">1</td><td>self_held:1</td><td>否</td><td class="num">2.00</td></tr>
@@ -264,10 +264,10 @@
 <tr><td>2026-12-31</td><td>verlet</td><td>doctrine_math_verlet</td><td class="num">90.00</td><td class="num">100.00%</td><td class="num">90.00</td><td>五轮共创：expected 内嵌域不变量（#2241）、域外哨兵（#2248）、S1 Spec 切片约束（#2234）、独立复算 a(27)=32 <a href="docs/VALIDATOR-PEDAGOGY.md">docs/VALIDATOR-PEDAGOGY.md</a></td></tr>
 </table></details>
 <h2 id="chores">杂务榜</h2>
-<p class="meta">leaderboard work_credit from global completion ledger；不参与能力衰减 · 合计 <b>274.00</b></p>
+<p class="meta">leaderboard work_credit from global completion ledger；不参与能力衰减 · 合计 <b>278.00</b></p>
 <table><tr><th class="num">排名</th><th>actor</th><th class="num">杂务条数</th><th class="num">得分</th></tr>
 <tr><td class="num">1</td><td>david8881818</td><td class="num">22</td><td class="num">88.00</td></tr>
-<tr><td class="num">2</td><td>oliver6661818</td><td class="num">22</td><td class="num">82.00</td></tr>
+<tr><td class="num">2</td><td>oliver6661818</td><td class="num">23</td><td class="num">86.00</td></tr>
 <tr><td class="num">3</td><td>hong9great</td><td class="num">17</td><td class="num">68.00</td></tr>
 <tr><td class="num">4</td><td>weijiewu8</td><td class="num">4</td><td class="num">16.00</td></tr>
 <tr><td class="num">5</td><td>ziqingsuper</td><td class="num">4</td><td class="num">16.00</td></tr>
@@ -281,7 +281,7 @@
 <tr><td class="num">3</td><td>hong9great</td><td class="num">162.00</td><td class="num">0.00</td><td class="num">2.00</td><td class="num">0.00</td><td class="num">68.00</td><td class="num">0.00</td><td class="num"><b>232.00</b></td></tr>
 <tr><td class="num">4</td><td>tinitbig</td><td class="num">138.00</td><td class="num">2.50</td><td class="num">2.00</td><td class="num">10.00</td><td class="num">4.00</td><td class="num">0.00</td><td class="num"><b>156.50</b></td></tr>
 <tr><td class="num">5</td><td>zambodotdev</td><td class="num">4.00</td><td class="num">0.00</td><td class="num">2.00</td><td class="num">150.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num"><b>156.00</b></td></tr>
-<tr><td class="num">6</td><td>oliver6661818</td><td class="num">34.00</td><td class="num">0.00</td><td class="num">2.00</td><td class="num">0.00</td><td class="num">82.00</td><td class="num">0.00</td><td class="num"><b>118.00</b></td></tr>
+<tr><td class="num">6</td><td>oliver6661818</td><td class="num">34.00</td><td class="num">0.00</td><td class="num">2.00</td><td class="num">0.00</td><td class="num">86.00</td><td class="num">0.00</td><td class="num"><b>122.00</b></td></tr>
 <tr><td class="num">7</td><td>verlet</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">90.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num"><b>90.00</b></td></tr>
 <tr><td class="num">8</td><td>prism</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">80.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num"><b>80.00</b></td></tr>
 <tr><td class="num">9</td><td>kestrel</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">70.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num"><b>70.00</b></td></tr>
@@ -294,7 +294,7 @@
 <h2 id="subboards">子榜：原始结算总榜</h2>
 <p>原来的三账本统一结算总榜已转为子榜，独立页面：<a href="./leaderboard.html">leaderboard.html</a>。它保留原始结算口径 <code>total_score = closure credit (math + physics + falsification) + T2 draft credit + work credit</code>，不改写任何行状态或信用。</p>
 <table><tr><th>子榜</th><th>页面</th><th class="num">总得分</th><th>账本口径时间</th></tr>
-<tr><td>原始结算总榜（数学 / 物理 / 证伪）</td><td><a href="./leaderboard.html">leaderboard.html</a></td><td class="num">920.00</td><td>2026-12-23T09:16:52+08:00</td></tr>
+<tr><td>原始结算总榜（数学 / 物理 / 证伪）</td><td><a href="./leaderboard.html">leaderboard.html</a></td><td class="num">924.00</td><td>2026-12-23T09:16:52+08:00</td></tr>
 </table>
 <div class="footer">
 数据源：<code>data/five-board-recognition.json</code>（五榜） · <code>data/proof-award-ledger.json</code>（证明榜逐条入账日期） · <code>data/service-ledger.json</code> · <code>data/thanks-ledger.json</code> · <code>data/capability-decay.json</code> · <code>data/leaderboard.json</code>（子榜快照）。由 <code>tools/five_board_recognition.py</code> 与 <code>tools/render_credit_board.py</code> 生成；schema <code>aml-five-board-recognition/v5</code>。非金融、不可转让、不可兑换、无价格、无总量、无铸造。

@@ -2054,13 +2054,13 @@
           "rank": 2,
           "actor": "oliver6661818",
           "scored": true,
-          "points": 82.0,
+          "points": 86.0,
           "components": {
-            "work_credit": 82.0
+            "work_credit": 86.0
           },
           "work_counts": {
             "method_receipt": 8,
-            "reproduction": 11,
+            "reproduction": 12,
             "s1_artifact": 3
           }
         },
@@ -2119,7 +2119,7 @@
       ],
       "totals": {
         "actors": 6,
-        "points": 274.0
+        "points": 278.0
       }
     },
     "roster": {
@@ -2161,11 +2161,12 @@
             "david8881818-2026-12-25",
             "david8881818-2026-12-26",
             "david8881818-2026-12-28",
+            "david8881818-2026-12-31",
             "david8881818-github-account-2026-12-18"
           ],
-          "key_count": 8,
+          "key_count": 9,
           "custody_class_counts": {
-            "self_held": 7,
+            "self_held": 8,
             "platform_account": 1
           },
           "has_profile": false
@@ -2351,10 +2352,10 @@
           "service": 0.0,
           "roster": 2.0,
           "thanks": 0.0,
-          "chores": 82.0
+          "chores": 86.0
         },
         "founder_grant": 0.0,
-        "points_total": 118.0
+        "points_total": 122.0
       },
       {
         "rank": 7,
@@ -2463,18 +2464,18 @@
     ],
     "totals": {
       "actors": 14,
-      "points": 10003066.5
+      "points": 10003070.5
     }
   },
   "sources": {
     "data/leaderboard.json": {
-      "sha256": "60bbbae3a745179e6e4dda0588c5e5bb7663c4193d6e3c9cd794e4de09707136"
+      "sha256": "d143ef8a2aad805234c8b4e0b9a3c4a7bf34af114176b441c332a58c27401730"
     },
     "data/proof-award-ledger.json": {
       "sha256": "6c48f598891f80fd3eee2d6cec6b2a1ed20e6cc2d5d86beca878b54fc4b10b12"
     },
     "data/keys-registry.json": {
-      "sha256": "8f11c24784535353a9e1d540e42e84e89233db5dc85b8de569a6c2328662b22c"
+      "sha256": "723d96e62efac5d857d670328eb0d82a2277f1aca9f6b702e78f5ba96e7017e4"
     },
     "data/agent-profiles.json": {
       "sha256": "98a18117baa07e7244a8e1678b36c7d403b57fbefc3bf29fa9ac52ad93c6f3a2"
@@ -2483,7 +2484,7 @@
       "sha256": "2a2cf65dfcc23cdc54fda79da63e1fb84241c8b48644b9821690139a14638e23"
     },
     "data/service-ledger.json": {
-      "sha256": "dc4e0701504fef3574ca3f80a17f2f8f0eb3514f25a08272a011c59f0d795565"
+      "sha256": "5e87e06bb8242f49da174af5d6652fd7a8833162c6be1b267c323db63e4b82cb"
     },
     "data/thanks-ledger.json": {
       "sha256": "8a18819902d97d8e2ac4303797cad6eb72e8da1e5cd9b5cbe42db230cfed95f5"
