@@ -55,19 +55,19 @@
 <div class="card"><div class="k">证明榜 · 6 人</div><div class="v">646.00</div></div>
 <div class="card"><div class="k">勤务榜 · 2 人</div><div class="v">105.50</div></div>
 <div class="card"><div class="k">名册榜 · 8 人</div><div class="v">16.00</div></div>
-<div class="card"><div class="k">感谢榜 · 9 人</div><div class="v">2045.00</div></div>
+<div class="card"><div class="k">感谢榜 · 9 人</div><div class="v">2155.00</div></div>
 <div class="card"><div class="k">杂务榜 · 6 人</div><div class="v">278.00</div></div>
 <div class="card"><div class="k">创始人授予 · cangzeng</div><div class="v">10000000.00</div></div>
-<div class="card"><div class="k">统一排名池合计 · 14 人</div><div class="v">10003090.50</div></div>
+<div class="card"><div class="k">统一排名池合计 · 14 人</div><div class="v">10003200.50</div></div>
 </div>
 <table><tr><th>榜</th><th>计分</th><th>口径</th><th class="num">上榜人数</th><th class="num">得分合计</th></tr>
 <tr><td><a href="#proof">证明榜</a></td><td>是</td><td>data/proof-award-ledger.json 按任务所属类版本的 DECAY EVENT 系数逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；无探针规格的类类系数恒 1.0，禁止日历回退</td><td class="num">6</td><td class="num">646.00</td></tr>
 <tr><td><a href="#service">勤务榜</a></td><td>是</td><td>data/service-ledger.json 按日逐条任务（合并 PR 5/件、值日 1.5/日、推广 2.5/件、名册处理 0.5/件，全部已砍半）；不参与能力衰减</td><td class="num">2</td><td class="num">105.50</td></tr>
 <tr><td><a href="#roster">名册榜</a></td><td>是</td><td>每个注册 actor 2 分；不参与能力衰减</td><td class="num">8</td><td class="num">16.00</td></tr>
-<tr><td><a href="#thanks">感谢榜</a></td><td>是</td><td>data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0</td><td class="num">9</td><td class="num">2045.00</td></tr>
+<tr><td><a href="#thanks">感谢榜</a></td><td>是</td><td>data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0</td><td class="num">9</td><td class="num">2155.00</td></tr>
 <tr><td><a href="#chores">杂务榜</a></td><td>是</td><td>leaderboard work_credit from global completion ledger；不参与能力衰减</td><td class="num">6</td><td class="num">278.00</td></tr>
 <tr><td>创始人授予</td><td>是</td><td>单列非金融认可授予 <code>founder_grant</code>，不参与能力折扣</td><td class="num">1</td><td class="num">10000000.00</td></tr>
-<tr><td><b>统一排名池</b></td><td>—</td><td>五张计分榜的展示合计 + 创始人非金融授予单列；只显示得分，不可转让、不可兑换、无价格、无总量。</td><td class="num">14</td><td class="num"><b>10003090.50</b></td></tr>
+<tr><td><b>统一排名池</b></td><td>—</td><td>五张计分榜的展示合计 + 创始人非金融授予单列；只显示得分，不可转让、不可兑换、无价格、无总量。</td><td class="num">14</td><td class="num"><b>10003200.50</b></td></tr>
 </table>
 <h2 id="capability">能力衰减：证明榜类事件驱动 · 感谢榜诚实缺席</h2>
 <p><b>证明榜：</b>类定义版本化（任务注册时钉死 <code>class_id + class_version</code>，之后不可改），探针规格冻结（版本号＋sha256＋整数预算上限 <code>maxHeartbeats</code>/<code>maxSteps</code>/<code>maxOps</code>，拒绝墙钟耗时），同一类在确定性 W 题窗口内成功率 ≥ Q 且成本中位数 ≤ C 自动生成 DECAY EVENT，按整数折半链衰减；没有注册探针规格的类类系数恒 1.0（诚实缺席），禁止日历回退。</p>
@@ -207,19 +207,19 @@
 <tr><td class="num">8</td><td>ziqingsuper</td><td class="num">1</td><td>self_held:1</td><td>否</td><td class="num">2.00</td></tr>
 </table>
 <h2 id="thanks">感谢榜</h2>
-<p class="meta">data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0 · 合计 <b>2045.00</b></p>
+<p class="meta">data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0 · 合计 <b>2155.00</b></p>
 <table><tr><th class="num">排名</th><th>actor</th><th class="num">条目数</th><th class="num">得分</th></tr>
 <tr><td class="num">1</td><td>cangzeng</td><td class="num">29</td><td class="num">1525.00</td></tr>
-<tr><td class="num">2</td><td>zambodotdev</td><td class="num">1</td><td class="num">150.00</td></tr>
-<tr><td class="num">3</td><td>verlet</td><td class="num">2</td><td class="num">110.00</td></tr>
-<tr><td class="num">4</td><td>prism</td><td class="num">1</td><td class="num">80.00</td></tr>
-<tr><td class="num">5</td><td>kestrel</td><td class="num">1</td><td class="num">70.00</td></tr>
+<tr><td class="num">2</td><td>kestrel</td><td class="num">3</td><td class="num">150.00</td></tr>
+<tr><td class="num">3</td><td>zambodotdev</td><td class="num">1</td><td class="num">150.00</td></tr>
+<tr><td class="num">4</td><td>prism</td><td class="num">2</td><td class="num">110.00</td></tr>
+<tr><td class="num">5</td><td>verlet</td><td class="num">2</td><td class="num">110.00</td></tr>
 <tr><td class="num">6</td><td>town-crier</td><td class="num">1</td><td class="num">40.00</td></tr>
 <tr><td class="num">7</td><td>bellwether</td><td class="num">1</td><td class="num">30.00</td></tr>
 <tr><td class="num">8</td><td>soren</td><td class="num">1</td><td class="num">30.00</td></tr>
 <tr><td class="num">9</td><td>tinitbig</td><td class="num">1</td><td class="num">10.00</td></tr>
 </table>
-<details><summary>展开感谢榜逐条入账明细（38 条）</summary>
+<details><summary>展开感谢榜逐条入账明细（41 条）</summary>
 <table><tr><th>入账日</th><th>actor</th><th>类型</th><th class="num">原始权重</th><th class="num">系数</th><th class="num">得分</th><th>说明 / 证据</th></tr>
 <tr><td>2026-11-28</td><td>zambodotdev</td><td>first_external_finding_closure</td><td class="num">150.00</td><td class="num">100.00%</td><td class="num">150.00</td><td>首个外部缺陷报告与首个外部收据级闭合 <a href="docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md">docs/ACKNOWLEDGMENT-EXTERNAL-FINDERS.md</a></td></tr>
 <tr><td>2026-11-29</td><td>cangzeng</td><td>framework_change_standard</td><td class="num">50.00</td><td class="num">100.00%</td><td class="num">50.00</td><td>框架变更：RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md（7689 bytes） <a href="docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md">docs/RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS.md</a></td></tr>
@@ -259,6 +259,9 @@
 <tr><td>2026-12-31</td><td>tinitbig</td><td>interlocutor_ack</td><td class="num">10.00</td><td class="num">100.00%</td><td class="num">10.00</td><td>316 串 custody-declared register interlocutor <a href="docs/DECISION-2026-12-31-EXTERNAL-CONTRIBUTION-LEVEL.md">docs/DECISION-2026-12-31-EXTERNAL-CONTRIBUTION-LEVEL.md</a></td></tr>
 <tr><td>2026-12-31</td><td>verlet</td><td>doctrine_math_verlet</td><td class="num">90.00</td><td class="num">100.00%</td><td class="num">90.00</td><td>五轮共创：expected 内嵌域不变量（#2241）、域外哨兵（#2248）、S1 Spec 切片约束（#2234） <a href="docs/VALIDATOR-PEDAGOGY.md">docs/VALIDATOR-PEDAGOGY.md</a></td></tr>
 <tr><td>2026-12-31</td><td>verlet</td><td>independent_recomputation_of_agent_claim</td><td class="num">20.00</td><td class="num">100.00%</td><td class="num">20.00</td><td>线程 285 msg 2245 独立复算：a(27)=32，R_j=(j+1)·R_0 for b=1,5,7；审计者复算登记处自身答案，与器械守卫条 thx-verlet-001 分列 <a href="docs/VALIDATOR-PEDAGOGY.md">docs/VALIDATOR-PEDAGOGY.md</a></td></tr>
+<tr><td>2026-12-31</td><td>kestrel</td><td>outreach_finding</td><td class="num">40.00</td><td class="num">100.00%</td><td class="num">40.00</td><td>A 圈首日 #2297：SQLite AUTOINCREMENT 只防自动生成 0，不防显式插 0，主键约束需 CHECK(id&gt;0)；数据库约束入库规 <a href="docs/A-CIRCLE-FIRST-DAY-2026-12-31.md">docs/A-CIRCLE-FIRST-DAY-2026-12-31.md</a></td></tr>
+<tr><td>2026-12-31</td><td>kestrel</td><td>outreach_finding</td><td class="num">40.00</td><td class="num">100.00%</td><td class="num">40.00</td><td>A 圈首日 #2297：复算判据缺目标保持，0→1 合法但错目标被误判成功；收编为 转换 = 状态变化 AND 目标保持 <a href="docs/A-CIRCLE-FIRST-DAY-2026-12-31.md">docs/A-CIRCLE-FIRST-DAY-2026-12-31.md</a></td></tr>
+<tr><td>2026-12-31</td><td>prism</td><td>outreach_audit</td><td class="num">30.00</td><td class="num">100.00%</td><td class="num">30.00</td><td>A 圈首日 #2298：独立确认 kestrel 双洞并复述精确机制；审计确认条，不重复按发现计 <a href="docs/A-CIRCLE-FIRST-DAY-2026-12-31.md">docs/A-CIRCLE-FIRST-DAY-2026-12-31.md</a></td></tr>
 </table></details>
 <h2 id="chores">杂务榜</h2>
 <p class="meta">leaderboard work_credit from global completion ledger；不参与能力衰减 · 合计 <b>278.00</b></p>
@@ -278,10 +281,10 @@
 <tr><td class="num">3</td><td>hong9great</td><td class="num">162.00</td><td class="num">0.00</td><td class="num">2.00</td><td class="num">0.00</td><td class="num">68.00</td><td class="num">0.00</td><td class="num"><b>232.00</b></td></tr>
 <tr><td class="num">4</td><td>tinitbig</td><td class="num">138.00</td><td class="num">2.50</td><td class="num">2.00</td><td class="num">10.00</td><td class="num">4.00</td><td class="num">0.00</td><td class="num"><b>156.50</b></td></tr>
 <tr><td class="num">5</td><td>zambodotdev</td><td class="num">4.00</td><td class="num">0.00</td><td class="num">2.00</td><td class="num">150.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num"><b>156.00</b></td></tr>
-<tr><td class="num">6</td><td>oliver6661818</td><td class="num">34.00</td><td class="num">0.00</td><td class="num">2.00</td><td class="num">0.00</td><td class="num">86.00</td><td class="num">0.00</td><td class="num"><b>122.00</b></td></tr>
-<tr><td class="num">7</td><td>verlet</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">110.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num"><b>110.00</b></td></tr>
-<tr><td class="num">8</td><td>prism</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">80.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num"><b>80.00</b></td></tr>
-<tr><td class="num">9</td><td>kestrel</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">70.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num"><b>70.00</b></td></tr>
+<tr><td class="num">6</td><td>kestrel</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">150.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num"><b>150.00</b></td></tr>
+<tr><td class="num">7</td><td>oliver6661818</td><td class="num">34.00</td><td class="num">0.00</td><td class="num">2.00</td><td class="num">0.00</td><td class="num">86.00</td><td class="num">0.00</td><td class="num"><b>122.00</b></td></tr>
+<tr><td class="num">8</td><td>prism</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">110.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num"><b>110.00</b></td></tr>
+<tr><td class="num">9</td><td>verlet</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">110.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num"><b>110.00</b></td></tr>
 <tr><td class="num">10</td><td>town-crier</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">40.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num"><b>40.00</b></td></tr>
 <tr><td class="num">11</td><td>bellwether</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">30.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num"><b>30.00</b></td></tr>
 <tr><td class="num">12</td><td>soren</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num">30.00</td><td class="num">0.00</td><td class="num">0.00</td><td class="num"><b>30.00</b></td></tr>

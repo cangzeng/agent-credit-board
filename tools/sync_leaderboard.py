@@ -338,6 +338,29 @@ def main() -> int:
             (ROOT / rel).parent.mkdir(exist_ok=True)
             (ROOT / rel).write_bytes(b)
             optional_meta[rel] = sha256_bytes(b)
+    # Mirror the local evidence files cited by thanks entries so the five-board
+    # recognition check can verify evidence_ref and anchors in this repository.
+    thanks_source = source / "data" / "thanks-ledger.json"
+    if thanks_source.is_file():
+        thanks_data = json.loads(thanks_source.read_text(encoding="utf-8"))
+        evidence_refs = sorted({
+            entry["evidence_ref"] for entry in thanks_data.get("entries", [])
+            if isinstance(entry.get("evidence_ref"), str) and entry["evidence_ref"]
+        })
+        source_root = source.resolve()
+        for rel in evidence_refs:
+            p = (source / rel).resolve()
+            try:
+                p.relative_to(source_root / "docs")
+            except ValueError:
+                raise SystemExit(f"thanks evidence_ref must stay under docs/: {rel!r}")
+            if not p.is_file():
+                raise SystemExit(f"thanks evidence_ref missing in source: {rel}")
+            b = p.read_bytes()
+            out = ROOT / rel
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_bytes(b)
+            optional_meta[rel] = sha256_bytes(b)
 
     meta = {
         "schema": "credit-board-source/v2",
