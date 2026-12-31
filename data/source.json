@@ -1,8 +1,8 @@
 {
   "schema": "credit-board-source/v2",
   "source_repo": "https://github.com/cangzeng/agent-math-ledger",
-  "source_commit": "56f16bdb4bebba3a3d805b93b515f6582ab340ae",
-  "generated_at": "2026-12-31T11:02:07Z",
+  "source_commit": "81bb834cf49ca4f2f2ae25c7e1c32c85642fe6ce",
+  "generated_at": "2026-12-31T16:28:53Z",
   "source_index_sha256": "218ae4ee8d5c16d681d86649207eaa5eca05838596bac0612e6bb7dd1c40b18a",
   "source_leaderboard_sha256": "f1a2386e2d509acea4c43dab658e996ffb555d0e80154b46796e5266eb017990",
   "published_subboard_page_sha256": "9c3608dc63c726cbfae80727b483e09defae57634156a1ce87e5b35737988ffa",
