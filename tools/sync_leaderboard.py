@@ -314,6 +314,7 @@ def main() -> int:
         "keys-registry.json", "progress-board.json",
         "capability-decay.json", "capability-probes.json",
         "decay-classes.json", "decay-events.json", "probe-receipts.json",
+        "decay-window-report.json", "thanks-confluence-report.json",
         "thanks-board.json", "service-ledger.json", "thanks-ledger.json",
         "contribution-recognition.json",
     ):
