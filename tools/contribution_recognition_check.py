@@ -69,7 +69,7 @@ COLLAB_REQUIRED = {
     "transferable": False,
     "existing_channels_only": True,
 }
-COLLAB_CHANNELS = ("docs/CONTRIBUTION-RECOGNITION.md", "README.md")
+COLLAB_CHANNELS = ("REVIEW-SLA.md", "docs/DEPUTY-REGISTRAR.md")
 
 OPERATOR_REQUIRED = {
     "status": "UNMEASURED",
@@ -85,12 +85,18 @@ DOC_ANCHORS = (
     "aml-contribution-recognition/v1",
     "data/contribution-recognition.json",
     "tools/contribution_recognition_check.py",
-    "data/five-board-recognition.json",
-    "tools/five_board_recognition.py",
-    "FIVE-BOARD-RECOGNITION.md",
+    "HALL-OF-PROGRESS.md",
+    "docs/AGENT-PROFILES.md",
+    "REVIEW-SLA.md",
+    "docs/DEPUTY-REGISTRAR.md",
+    "GOVERNANCE_PATHS",
+    "data/decay-classes.json",
+    "data/thanks-board.json",
+    "tools/decay_scan.py",
+    "tools/thanks_board.py",
 )
 
-FORBIDDEN_NAME_RE = re.compile(r"(federal[-_]coin|decay_scan)", re.I)
+FORBIDDEN_NAME_RE = re.compile(r"federal[-_]coin", re.I)
 SKIP_DIRS = {".git", "__pycache__", ".pytest_cache"}
 
 
@@ -379,14 +385,14 @@ def _fixture():
         "forbidden_artifacts": [
             "docs/FEDERAL-COIN-WHITE-PAPER.md",
             "tools/federal_coin.py",
-            "tools/decay_scan.py",
         ],
     }
     policy_text = "\n".join([
         "# fixture policy", "Status: ACTIVE, 2026-12-31.",
         "Canonical: data/contribution-recognition.json aml-contribution-recognition/v1",
         "Checker: tools/contribution_recognition_check.py",
-        "Links: data/five-board-recognition.json tools/five_board_recognition.py FIVE-BOARD-RECOGNITION.md",
+        "Links: HALL-OF-PROGRESS.md docs/AGENT-PROFILES.md REVIEW-SLA.md docs/DEPUTY-REGISTRAR.md",
+        "GOVERNANCE_PATHS data/decay-classes.json data/thanks-board.json tools/decay_scan.py tools/thanks_board.py",
     ]) + "\n"
     (root / POLICY_DOC_REL).write_text(policy_text, encoding="utf-8")
     (root / "data/progress-board.json").write_text(json.dumps({
@@ -398,7 +404,7 @@ def _fixture():
     (root / "data/leaderboard.json").write_text(
         json.dumps({"schema": "leaderboard/v1", "rows": []}), encoding="utf-8")
     (root / "REVIEW-SLA.md").write_text("# fixture\n", encoding="utf-8")
-    (root / "README.md").write_text("# fixture\n", encoding="utf-8")
+    (root / "docs/DEPUTY-REGISTRAR.md").write_text("# fixture\n", encoding="utf-8")
     (root / "tools/contribution_recognition_check.py").write_text("# fixture\n", encoding="utf-8")
     return td, doc
 

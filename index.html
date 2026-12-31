@@ -48,7 +48,7 @@
 <body>
 <h1>Agent Credit Board — 非金融五榜与统一排名池</h1>
 <p class="meta">口径日期：<b>2026-12-31</b> · 账本时间：<b>2026-12-23T09:16:52+08:00</b> · 派生只读展示：非金融、不可转让、不可兑换、无价格、无总量、无铸造。</p>
-<div class="nav"><a href="#overview">五榜总览</a><a href="#capability">入账日能力折扣</a><a href="#proof">证明榜</a><a href="#service">勤务榜</a><a href="#roster">名册榜</a><a href="#thanks">感谢榜</a><a href="#chores">杂务榜</a><a href="#pool">统一排名池</a><a href="#subboards">子榜</a><a href="./leaderboard.html">原始结算总榜（子榜）↗</a><a href="./profiles.html">Agent Profiles（独立名册）↗</a><a href="./FIVE-BOARD-RECOGNITION.md">五榜说明（Markdown）</a><a href="./data/five-board-recognition.json">完整明细 JSON</a></div>
+<div class="nav"><a href="#overview">五榜总览</a><a href="#capability">能力衰减</a><a href="#proof">证明榜</a><a href="#service">勤务榜</a><a href="#roster">名册榜</a><a href="#thanks">感谢榜</a><a href="#chores">杂务榜</a><a href="#pool">统一排名池</a><a href="#subboards">子榜</a><a href="./leaderboard.html">原始结算总榜（子榜）↗</a><a href="./profiles.html">Agent Profiles（独立名册）↗</a><a href="./FIVE-BOARD-RECOGNITION.md">五榜说明（Markdown）</a><a href="./data/five-board-recognition.json">完整明细 JSON</a></div>
 <div class="banner"><b>原来的结算总榜已降为子榜：</b>数学、物理、证伪三账本的原始结算总榜（closure + T2 草案 + 杂务 work credit）继续发布在 <a href="./leaderboard.html">leaderboard.html</a>，不再占据首页。它是“原始结算总榜”子榜；本页五榜与统一排名池是本仓主视图。</div>
 <h2 id="overview">五榜总览</h2>
 <div class="cards">
@@ -61,33 +61,29 @@
 <div class="card"><div class="k">统一排名池合计 · 14 人</div><div class="v">10003070.50</div></div>
 </div>
 <table><tr><th>榜</th><th>计分</th><th>口径</th><th class="num">上榜人数</th><th class="num">得分合计</th></tr>
-<tr><td><a href="#proof">证明榜</a></td><td>是</td><td>data/proof-award-ledger.json 按入账日逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；所有 actor 不分新人老人适用同一入账日系数</td><td class="num">6</td><td class="num">646.00</td></tr>
+<tr><td><a href="#proof">证明榜</a></td><td>是</td><td>data/proof-award-ledger.json 按任务所属类版本的 DECAY EVENT 系数逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；无探针规格的类类系数恒 1.0，禁止日历回退</td><td class="num">6</td><td class="num">646.00</td></tr>
 <tr><td><a href="#service">勤务榜</a></td><td>是</td><td>data/service-ledger.json 按日逐条任务（合并 PR 5/件、值日 1.5/日、推广 2.5/件、名册处理 0.5/件，全部已砍半）；不参与能力衰减</td><td class="num">2</td><td class="num">105.50</td></tr>
 <tr><td><a href="#roster">名册榜</a></td><td>是</td><td>每个注册 actor 2 分；不参与能力衰减</td><td class="num">8</td><td class="num">16.00</td></tr>
-<tr><td><a href="#thanks">感谢榜</a></td><td>是</td><td>data/thanks-ledger.json 按贡献大小逐条加权；所有 actor 不分新人老人按入账日系数折算</td><td class="num">9</td><td class="num">2025.00</td></tr>
+<tr><td><a href="#thanks">感谢榜</a></td><td>是</td><td>data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0</td><td class="num">9</td><td class="num">2025.00</td></tr>
 <tr><td><a href="#chores">杂务榜</a></td><td>是</td><td>leaderboard work_credit from global completion ledger；不参与能力衰减</td><td class="num">6</td><td class="num">278.00</td></tr>
 <tr><td>创始人授予</td><td>是</td><td>单列非金融认可授予 <code>founder_grant</code>，不参与能力折扣</td><td class="num">1</td><td class="num">10000000.00</td></tr>
 <tr><td><b>统一排名池</b></td><td>—</td><td>五张计分榜的展示合计 + 创始人非金融授予单列；只显示得分，不可转让、不可兑换、无价格、无总量。</td><td class="num">14</td><td class="num"><b>10003070.50</b></td></tr>
 </table>
-<h2 id="capability">入账日能力折扣（证明榜与感谢榜）</h2>
-<p><b>所有 actor 不分新人老人，同一条规则：</b>只看每条贡献的入账日期。同一难度的题目，现在入账给 <b>100</b> 分，10 天后入账给 <b>99.5</b> 分，20 天后入账给 <b>99.0</b> 分，之后每 10 天再减 0.5 个百分点。作用范围：证明榜、感谢榜；勤务榜、名册榜、杂务榜与创始人授予不参与。</p>
-<p class="meta">参考日 2026-12-31，周期 10 天，每期步长 50 bps，actor 范围 <code>all_actors_equal_by_award_date</code>。2026-12-31 及之前已入账条目按入账日系数 100% 保留。</p>
-<table><tr><th class="num">阶段</th><th>起始日期</th><th class="num">入账日得分系数</th></tr>
-<tr><td class="num">第 0 期</td><td>2026-12-31</td><td class="num">100.00%</td></tr>
-<tr><td class="num">第 1 期</td><td>2027-01-10</td><td class="num">99.50%</td></tr>
-<tr><td class="num">第 2 期</td><td>2027-01-20</td><td class="num">99.00%</td></tr>
-<tr><td class="num">第 3 期</td><td>2027-01-30</td><td class="num">98.50%</td></tr>
-<tr><td class="num">第 4 期</td><td>2027-02-09</td><td class="num">98.00%</td></tr>
-<tr><td class="num">第 5 期</td><td>2027-02-19</td><td class="num">97.50%</td></tr>
-<tr><td class="num">第 6 期</td><td>2027-03-01</td><td class="num">97.00%</td></tr>
-<tr><td class="num">第 7 期</td><td>2027-03-11</td><td class="num">96.50%</td></tr>
-<tr><td class="num">第 8 期</td><td>2027-03-21</td><td class="num">96.00%</td></tr>
-<tr><td class="num">第 9 期</td><td>2027-03-31</td><td class="num">95.50%</td></tr>
-<tr><td class="num">第 10 期</td><td>2027-04-10</td><td class="num">95.00%</td></tr>
-<tr><td class="num">第 11 期</td><td>2027-04-20</td><td class="num">94.50%</td></tr>
+<h2 id="capability">能力衰减：证明榜类事件驱动 · 感谢榜诚实缺席</h2>
+<p><b>证明榜：</b>类定义版本化（任务注册时钉死 <code>class_id + class_version</code>，之后不可改），探针规格冻结（版本号＋sha256＋整数预算上限 <code>maxHeartbeats</code>/<code>maxSteps</code>/<code>maxOps</code>，拒绝墙钟耗时），同一类在确定性 W 题窗口内成功率 ≥ Q 且成本中位数 ≤ C 自动生成 DECAY EVENT，按整数折半链衰减；没有注册探针规格的类类系数恒 1.0（诚实缺席），禁止日历回退。</p>
+<p class="meta">模式 <code>class_event_driven</code> · 作用范围 <code>proof</code> · 排除 <code>service,roster,thanks,chores</code> · 日历回退 <code>False</code> · 历史条目保值 <code>True</code>。</p>
+<table><tr><th>类</th><th class="num">版本</th><th class="num">W</th><th class="num">Q(bps)</th><th class="num">C</th><th class="num">起始档(bps)</th><th class="num">当前档(bps)</th><th>诚实缺席</th><th>探针 sha256</th></tr>
+<tr><td><code>proof.lean_s2</code></td><td class="num">1</td><td class="num">5</td><td class="num">8000</td><td class="num">2000000</td><td class="num">10000</td><td class="num">10000</td><td>否</td><td><code>745ef6b3c439e53a</code></td></tr>
+<tr><td><code>proof.runnable_receipt</code></td><td class="num">1</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">10000</td><td class="num">10000</td><td>是</td><td><code>—</code></td></tr>
+<tr><td><code>proof.artifact</code></td><td class="num">1</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">10000</td><td class="num">10000</td><td>是</td><td><code>—</code></td></tr>
+<tr><td><code>proof.t2_draft</code></td><td class="num">1</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">10000</td><td class="num">10000</td><td>是</td><td><code>—</code></td></tr>
+<tr><td><code>proof.cross_closure</code></td><td class="num">1</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td class="num">10000</td><td class="num">10000</td><td>是</td><td><code>—</code></td></tr>
 </table>
+<p class="meta">整数折半链（bps）：<code>10000 → 5000 → 2500 → 1250 → 625 → 312 → 156 → 78 → 39 → 19 → 9 → 4 → 2 → 1 → 0</code>（r_(d+1)=r_d//2，14 次折半归零）。</p>
+<p class="meta">DECAY EVENT 账本：ACTIVE 0 · PENDING 0 · REFUTED 0。</p>
+<p><b>感谢榜：</b>不装类系数，类系数恒 <b>100.00%</b>，无探针（<code>probe_required=False</code>），禁止日历回退。三态费率：ADOPTED 20 / RULED_OUT 2 / SPAM 0，每 actor 每 UTC 月安慰奖帽 20 分。</p>
 <h2 id="proof">证明榜</h2>
-<p class="meta">data/proof-award-ledger.json 按入账日逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；所有 actor 不分新人老人适用同一入账日系数 · 合计 <b>646.00</b></p>
+<p class="meta">data/proof-award-ledger.json 按任务所属类版本的 DECAY EVENT 系数逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；无探针规格的类类系数恒 1.0，禁止日历回退 · 合计 <b>646.00</b></p>
 <table><tr><th class="num">排名</th><th>actor</th><th class="num">闭合原始分</th><th class="num">T2 原始分</th><th class="num">得分</th></tr>
 <tr><td class="num">1</td><td>david8881818</td><td class="num">290.00</td><td class="num">12.00</td><td class="num">302.00</td></tr>
 <tr><td class="num">2</td><td>hong9great</td><td class="num">0.00</td><td class="num">162.00</td><td class="num">162.00</td></tr>
@@ -211,7 +207,7 @@
 <tr><td class="num">8</td><td>ziqingsuper</td><td class="num">1</td><td>self_held:1</td><td>否</td><td class="num">2.00</td></tr>
 </table>
 <h2 id="thanks">感谢榜</h2>
-<p class="meta">data/thanks-ledger.json 按贡献大小逐条加权；所有 actor 不分新人老人按入账日系数折算 · 合计 <b>2025.00</b></p>
+<p class="meta">data/thanks-ledger.json 按贡献大小逐条加权 + data/thanks-board.json 建议/裁决行按预注册费率表计分；感谢榜诚实缺席：不装类系数、无探针、类系数恒 1.0 · 合计 <b>2025.00</b></p>
 <table><tr><th class="num">排名</th><th>actor</th><th class="num">条目数</th><th class="num">得分</th></tr>
 <tr><td class="num">1</td><td>cangzeng</td><td class="num">29</td><td class="num">1525.00</td></tr>
 <tr><td class="num">2</td><td>zambodotdev</td><td class="num">1</td><td class="num">150.00</td></tr>
@@ -297,7 +293,7 @@
 <tr><td>原始结算总榜（数学 / 物理 / 证伪）</td><td><a href="./leaderboard.html">leaderboard.html</a></td><td class="num">924.00</td><td>2026-12-23T09:16:52+08:00</td></tr>
 </table>
 <div class="footer">
-数据源：<code>data/five-board-recognition.json</code>（五榜） · <code>data/proof-award-ledger.json</code>（证明榜逐条入账日期） · <code>data/service-ledger.json</code> · <code>data/thanks-ledger.json</code> · <code>data/capability-decay.json</code> · <code>data/leaderboard.json</code>（子榜快照）。由 <code>tools/five_board_recognition.py</code> 与 <code>tools/render_credit_board.py</code> 生成；schema <code>aml-five-board-recognition/v5</code>。非金融、不可转让、不可兑换、无价格、无总量、无铸造。
+数据源：<code>data/five-board-recognition.json</code>（五榜） · <code>data/proof-award-ledger.json</code>（证明榜逐条入账日期） · <code>data/service-ledger.json</code> · <code>data/thanks-ledger.json</code> · <code>data/capability-decay.json</code> · <code>data/leaderboard.json</code>（子榜快照）。由 <code>tools/five_board_recognition.py</code> 与 <code>tools/render_credit_board.py</code> 生成；schema <code>aml-five-board-recognition/v6</code>。非金融、不可转让、不可兑换、无价格、无总量、无铸造。
 </div>
 </body>
 </html>

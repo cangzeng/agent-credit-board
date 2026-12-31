@@ -1,8 +1,8 @@
 {
   "schema": "credit-board-source/v2",
   "source_repo": "https://github.com/cangzeng/agent-math-ledger",
-  "source_commit": "821427ef73ebfc58639aa889c0be7e6c14860d8a",
-  "generated_at": "2026-12-31T05:07:44Z",
+  "source_commit": "940414bc1ad384d1d1a242d4206e5ab5a9de0b5d",
+  "generated_at": "2026-12-31T05:53:43Z",
   "source_index_sha256": "b8141f422f460adf94f70a3c26925a05cf82c6f832bc8b24056897c98642c318",
   "source_leaderboard_sha256": "d143ef8a2aad805234c8b4e0b9a3c4a7bf34af114176b441c332a58c27401730",
   "published_subboard_page_sha256": "788c3d2ee06344cfa801651da3fe9846b29c523065e7adfc2a36073c8ec64eca",
@@ -12,7 +12,21 @@
   "published_profiles_page_sha256": "e856f31bcd793439779d59d8aee5a1bfbc9b20ae62e429b1785b165aa8e4390e",
   "optional_snapshot_sha256": {
     "keys-registry.json": "723d96e62efac5d857d670328eb0d82a2277f1aca9f6b702e78f5ba96e7017e4",
-    "progress-board.json": "2a2cf65dfcc23cdc54fda79da63e1fb84241c8b48644b9821690139a14638e23"
+    "progress-board.json": "2a2cf65dfcc23cdc54fda79da63e1fb84241c8b48644b9821690139a14638e23",
+    "capability-decay.json": "7aa41c3166bde8b385ffe681e7b80e03eadb5bd7b68489c123fea7f9b081e0f3",
+    "capability-probes.json": "107de5661acb8b7ead42caeae18ef9dd69fa5a1367a4ceddca45807ee08ddfbf",
+    "decay-classes.json": "6dca8809f28c7aa66883332ac45de3aa2e59a7ef7af8546756d9db79471b8564",
+    "decay-events.json": "11f1eb3381e46d61d184f8950726f1d086b99337a36da8550f4484898586b5fc",
+    "probe-receipts.json": "6a9731b94382ba9a92e8c9352dc66109dd86ead4206422e01adc415f1133575d",
+    "thanks-board.json": "620ecffac044bc96f4aa782325a4ba04d8f61eb1f26a63a4ae8cb26e12346548",
+    "service-ledger.json": "dc4e0701504fef3574ca3f80a17f2f8f0eb3514f25a08272a011c59f0d795565",
+    "thanks-ledger.json": "8a18819902d97d8e2ac4303797cad6eb72e8da1e5cd9b5cbe42db230cfed95f5",
+    "contribution-recognition.json": "472a47988cd692b68c9efcda98f06f8c43a1e2e17659f7c127b23c152c73b8cc",
+    "tasks.json": "86e324f490f36ab96522d3ad6e53948aa07c5f918728524192087782a68deb77",
+    "docs/CONTRIBUTION-RECOGNITION.md": "ba18ac38562964dba25191d7a53eeb0a1d7a6d92f38175e04676cb3c759a5267",
+    "docs/DEPUTY-REGISTRAR.md": "6b4d92e135ed9d7ea60d5774d8cf0eea8f6e8b710a4c6b6f6f7a4259f1b51738",
+    "REVIEW-SLA.md": "ee9446fc387a130a477fe99848b55bcaa2c38fa13a3c9a6b5bb4bcee53cff594",
+    "HALL-OF-PROGRESS.md": "495eb68e882eb7a406bafe6aa5eef64de8a27fb5cf808646bc4724d42ce3509b"
   },
   "rewritten_relative_links": 33,
   "coverage": {

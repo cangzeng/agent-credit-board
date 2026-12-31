@@ -1,0 +1,9 @@
+{
+  "schema": "aml-capability-probes/v2",
+  "status": "SUPERSEDED",
+  "updated": "2026-12-31",
+  "superseded_by": "data/decay-classes.json",
+  "wall_clock_probes_allowed": false,
+  "note": "The old wall-clock hard-task probe suite is superseded by frozen class probe specs in data/decay-classes.json. Costs are integer counters only (maxHeartbeats/maxSteps/maxOps); elapsed seconds are forbidden. No active probe suite remains in this file.",
+  "probes": []
+}

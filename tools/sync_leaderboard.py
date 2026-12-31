@@ -310,12 +310,33 @@ def main() -> int:
     (ROOT / "data" / "leaderboard.json").write_bytes(json_bytes)
     (ROOT / "data" / "agent-profiles.json").write_bytes(profiles_bytes)
     optional_meta = {}
-    for name in ("keys-registry.json", "progress-board.json"):
+    for name in (
+        "keys-registry.json", "progress-board.json",
+        "capability-decay.json", "capability-probes.json",
+        "decay-classes.json", "decay-events.json", "probe-receipts.json",
+        "thanks-board.json", "service-ledger.json", "thanks-ledger.json",
+        "contribution-recognition.json",
+    ):
         p = source / "data" / name
         if p.is_file():
             b = p.read_bytes()
             (ROOT / "data" / name).write_bytes(b)
             optional_meta[name] = sha256_bytes(b)
+    # Root-level snapshots needed by decay_scan.py --root . --check.
+    for name in ("tasks.json",):
+        p = source / name
+        if p.is_file():
+            b = p.read_bytes()
+            (ROOT / name).write_bytes(b)
+            optional_meta[name] = sha256_bytes(b)
+    for rel in ("docs/CONTRIBUTION-RECOGNITION.md", "docs/DEPUTY-REGISTRAR.md",
+                "REVIEW-SLA.md", "HALL-OF-PROGRESS.md"):
+        p = source / rel
+        if p.is_file():
+            b = p.read_bytes()
+            (ROOT / rel).parent.mkdir(exist_ok=True)
+            (ROOT / rel).write_bytes(b)
+            optional_meta[rel] = sha256_bytes(b)
 
     meta = {
         "schema": "credit-board-source/v2",

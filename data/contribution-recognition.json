@@ -47,8 +47,8 @@
     "transferable": false,
     "existing_channels_only": true,
     "channels": [
-      "docs/CONTRIBUTION-RECOGNITION.md",
-      "README.md"
+      "REVIEW-SLA.md",
+      "docs/DEPUTY-REGISTRAR.md"
     ],
     "note": "Recognition is visible evidence only; existing review, shard, and deputy procedures remain authoritative, discretionary, revocable, and non-transferable."
   },
@@ -64,7 +64,6 @@
   },
   "forbidden_artifacts": [
     "docs/FEDERAL-COIN-WHITE-PAPER.md",
-    "tools/federal_coin.py",
-    "tools/decay_scan.py"
+    "tools/federal_coin.py"
   ]
 }

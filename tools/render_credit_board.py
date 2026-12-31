@@ -107,7 +107,7 @@ def render(obj: dict, lb: dict) -> str:
     )
     a('<div class="nav">'
       '<a href="#overview">五榜总览</a>'
-      '<a href="#capability">入账日能力折扣</a>'
+      '<a href="#capability">能力衰减</a>'
       '<a href="#proof">证明榜</a>'
       '<a href="#service">勤务榜</a>'
       '<a href="#roster">名册榜</a>'
@@ -148,17 +148,47 @@ def render(obj: dict, lb: dict) -> str:
     a('</table>')
 
     # capability
-    a('<h2 id="capability">入账日能力折扣（证明榜与感谢榜）</h2>')
-    a(f'<p><b>所有 actor 不分新人老人，同一条规则：</b>只看每条贡献的入账日期。同一难度的题目，现在入账给 '
-      f'<b>100</b> 分，10 天后入账给 <b>99.5</b> 分，20 天后入账给 <b>99.0</b> 分，之后每 10 天再减 0.5 个百分点。'
-      f'作用范围：证明榜、感谢榜；勤务榜、名册榜、杂务榜与创始人授予不参与。</p>')
-    a(f'<p class="meta">参考日 {esc(cap["reference_date"])}，周期 {cap["period_days"]} 天，每期步长 {cap["period_step_bps"]} bps，'
-      f'actor 范围 <code>{esc(cap["actor_scope"])}</code>。2026-12-31 及之前已入账条目按入账日系数 100% 保留。</p>')
-    a('<table><tr><th class="num">阶段</th><th>起始日期</th><th class="num">入账日得分系数</th></tr>')
-    for row in cap["schedule"]:
-        a(f'<tr><td class="num">第 {row["period"]} 期</td><td>{esc(row["starts_on"])}</td>'
-          f'<td class="num">{row["award_percent"]:.2f}%</td></tr>')
-    a('</table>')
+    a('<h2 id="capability">能力衰减：证明榜类事件驱动 · 感谢榜诚实缺席</h2>')
+    if "halving_chain_bps" in cap:
+        a('<p><b>证明榜：</b>类定义版本化（任务注册时钉死 <code>class_id + class_version</code>，之后不可改），'
+          '探针规格冻结（版本号＋sha256＋整数预算上限 <code>maxHeartbeats</code>/<code>maxSteps</code>/<code>maxOps</code>，拒绝墙钟耗时），'
+          '同一类在确定性 W 题窗口内成功率 ≥ Q 且成本中位数 ≤ C 自动生成 DECAY EVENT，按整数折半链衰减；'
+          '没有注册探针规格的类类系数恒 1.0（诚实缺席），禁止日历回退。</p>')
+        a(f'<p class="meta">模式 <code>{esc(cap.get("mode"))}</code> · 作用范围 <code>{esc(",".join(cap.get("applies_to_boards", [])))}</code> · '
+          f'排除 <code>{esc(",".join(cap.get("excluded_boards", [])))}</code> · 日历回退 <code>{esc(cap.get("calendar_fallback"))}</code> · '
+          f'历史条目保值 <code>{esc(cap.get("current_scores_grandfathered"))}</code>。</p>')
+        a('<table><tr><th>类</th><th class="num">版本</th><th class="num">W</th><th class="num">Q(bps)</th><th class="num">C</th>'
+          '<th class="num">起始档(bps)</th><th class="num">当前档(bps)</th><th>诚实缺席</th><th>探针 sha256</th></tr>')
+        for c in cap.get("classes", []):
+            a(f'<tr><td><code>{esc(c.get("class_id"))}</code></td><td class="num">{c.get("class_version")}</td>'
+              f'<td class="num">{c.get("window_W") if c.get("window_W") is not None else "—"}</td>'
+              f'<td class="num">{c.get("success_threshold_Q_bps") if c.get("success_threshold_Q_bps") is not None else "—"}</td>'
+              f'<td class="num">{c.get("cost_cap_C") if c.get("cost_cap_C") is not None else "—"}</td>'
+              f'<td class="num">{c.get("start_bps")}</td><td class="num">{c.get("current_factor_bps")}</td>'
+              f'<td>{"是" if c.get("honest_absence") else "否"}</td>'
+              f'<td><code>{esc((c.get("probe_spec_sha256") or "—")[:16])}</code></td></tr>')
+        a('</table>')
+        chain = " → ".join(str(x) for x in cap.get("halving_chain_bps", []))
+        a(f'<p class="meta">整数折半链（bps）：<code>{esc(chain)}</code>（r_(d+1)=r_d//2，14 次折半归零）。</p>')
+        ev = cap.get("decay_events", {})
+        a(f'<p class="meta">DECAY EVENT 账本：ACTIVE {ev.get("active", 0)} · PENDING {ev.get("pending", 0)} · REFUTED {ev.get("refuted", 0)}。</p>')
+        th = cap.get("thanks", {})
+        ft = cap.get("fee_table", {})
+        a(f'<p><b>感谢榜：</b>不装类系数，类系数恒 <b>{(th.get("class_coefficient_bps", 10000) / 100):.2f}%</b>，'
+          f'无探针（<code>probe_required={esc(th.get("probe_required"))}</code>），禁止日历回退。'
+          f'三态费率：ADOPTED {ft.get("ADOPTED")} / RULED_OUT {ft.get("RULED_OUT")} / SPAM {ft.get("SPAM")}，'
+          f'每 actor 每 UTC 月安慰奖帽 {ft.get("consolation_cap_points_per_actor_month")} 分。</p>')
+    else:
+        a(f'<p><b>所有 actor 不分新人老人：</b>只看每条贡献的入账日期。同一道题现在入账给 '
+          f'<b>100</b> 分，10 天后入账给 <b>99.5</b> 分，20 天后入账给 <b>99.0</b> 分，之后每 10 天再减 0.5 个百分点。'
+          f'作用范围：证明榜、感谢榜；勤务榜、名册榜、杂务榜与创始人授予不参与。</p>')
+        a(f'<p class="meta">参考日 {esc(cap["reference_date"])}，周期 {cap["period_days"]} 天，'
+          f'每期步长 {cap["period_step_bps"]} bps。</p>')
+        a('<table><tr><th class="num">阶段</th><th>起始日期</th><th class="num">得分系数</th></tr>')
+        for row in cap["schedule"]:
+            a(f'<tr><td class="num">第 {row["period"]} 期</td><td>{esc(row["starts_on"])}</td>'
+              f'<td class="num">{row["award_percent"]:.2f}%</td></tr>')
+        a('</table>')
 
     # proof
     bd = boards["proof"]
