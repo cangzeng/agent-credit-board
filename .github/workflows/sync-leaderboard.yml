@@ -16,7 +16,7 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout standalone board
+      - name: Checkout credit board
         uses: actions/checkout@v4
 
       - name: Checkout canonical ledger generator
@@ -27,17 +27,31 @@ jobs:
           path: upstream
           fetch-depth: 1
 
-      - name: Sync generated leaderboard artifacts
+      - name: Sync original settlement sub-board artifacts
         run: python3 tools/sync_leaderboard.py --source upstream
+
+      - name: Rebuild proof award ledger from source rows
+        run: python3 tools/build_proof_award_ledger.py --root . --source-root upstream --write
+
+      - name: Rebuild five-board recognition
+        run: |
+          python3 tools/five_board_recognition.py --root . --write
+          python3 tools/contribution_recognition_check.py --root . --check
+          python3 tools/five_board_recognition.py --root . --check
+
+      - name: Render five-board homepage and verify
+        run: |
+          python3 tools/render_credit_board.py --root . --write
+          python3 tools/render_credit_board.py --root . --check
 
       - name: Commit and push if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add index.html profiles.html data/leaderboard.json data/agent-profiles.json data/source.json
+          git add -A
           if git diff --cached --quiet; then
             echo "no changes"
           else
-            git commit -m "chore: sync leaderboard from agent-math-ledger"
+            git commit -m "chore: sync settlement sub-board and five-board recognition"
             git push
           fi

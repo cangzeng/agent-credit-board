@@ -1,15 +1,19 @@
 {
-  "schema": "credit-board-source/v1",
+  "schema": "credit-board-source/v2",
   "source_repo": "https://github.com/cangzeng/agent-math-ledger",
-  "source_commit": "6ece392eb3f02de240dd0553abc567df718167f7",
-  "generated_at": "2026-12-31T00:29:35Z",
+  "source_commit": "4721d38b5966d49b6e88406ca9f336eefaf3f16b",
+  "generated_at": "2026-12-31T02:30:10Z",
   "source_index_sha256": "b4dec9b721c9eee2f95663238cd9931af72cd7c9ee9be05942b47a65f55380ad",
   "source_leaderboard_sha256": "60bbbae3a745179e6e4dda0588c5e5bb7663c4193d6e3c9cd794e4de09707136",
-  "published_index_sha256": "8d8cacf382317175341161cc6ba5e173131df880ead623b9895cbe093b0b1385",
+  "published_subboard_page_sha256": "c2b543d89e42072a2b5c9d6e262470b861b4d3f24144e81e4ba3aeb8ea5b88ae",
   "published_leaderboard_sha256": "60bbbae3a745179e6e4dda0588c5e5bb7663c4193d6e3c9cd794e4de09707136",
   "source_profiles_sha256": "98a18117baa07e7244a8e1678b36c7d403b57fbefc3bf29fa9ac52ad93c6f3a2",
   "published_profiles_sha256": "98a18117baa07e7244a8e1678b36c7d403b57fbefc3bf29fa9ac52ad93c6f3a2",
-  "published_profiles_page_sha256": "697483a871a125c093f5d6100240b5dfdb085bccb3aa6c55985a807ad14f4859",
+  "published_profiles_page_sha256": "e856f31bcd793439779d59d8aee5a1bfbc9b20ae62e429b1785b165aa8e4390e",
+  "optional_snapshot_sha256": {
+    "keys-registry.json": "8f11c24784535353a9e1d540e42e84e89233db5dc85b8de569a6c2328662b22c",
+    "progress-board.json": "2a2cf65dfcc23cdc54fda79da63e1fb84241c8b48644b9821690139a14638e23"
+  },
   "rewritten_relative_links": 33,
   "coverage": {
     "ledgers": [

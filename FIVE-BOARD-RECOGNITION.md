@@ -1,0 +1,148 @@
+# 五榜与非金融贡献认可排名池（v5）
+
+- 状态：ACTIVE（2026-12-31）
+- 性质：非金融、不可转让、不可兑换、无价格、无总量、无铸造
+- 政策层：`docs/CONTRIBUTION-RECOGNITION.md`
+- 账本口径日期：`2026-12-23T09:16:52+08:00`
+- 生成与校验：`tools/five_board_recognition.py --write` / `--check`
+
+## 能力折扣规则（证明榜与感谢榜，按贡献入账日计分；不分新人老人）
+
+- **所有 actor 一视同仁**：规则只看贡献的入账日期，不看 actor 是新是旧；同一难度的证明或感谢贡献，现在入账 100 分，10 天后入账 99.5 分，再过 10 天入账 99.0 分。
+- **当前已入账分数不减**：2026-12-31 及之前入账的条目入账日系数为 100%，全分保留；所有榜只显示“得分”一列，不设双列。
+- **按入账日系数折算**：从 `2026-12-31` 起每满 `10` 天，证明榜/感谢榜每条贡献按入账日系数折算：第 1 个 10 天后为 **99.5%**，第 2 个 10 天后为 **99.0%**，以后每 10 天再减 0.5 个百分点（最低 0%）。证明榜逐条明细见 `data/five-board-recognition.json` 的 `boards.proof.awards`。
+- 勤务榜、名册榜、杂务榜与创始人 `founder_grant` 不参与能力折扣。
+- 公式：`award_factor_bps(date) = max(0, 10000 - 50 × floor(max(0, date - 2026-12-31) / 10 天))`；按每条贡献入账日适用，不追溯改写入账日。
+
+| 阶段 | 起始日期 | 入账日得分系数 |
+|---:|---|---:|
+| 第 0 期 | 2026-12-31 | 100.00% |
+| 第 1 期 | 2027-01-10 | 99.50% |
+| 第 2 期 | 2027-01-20 | 99.00% |
+| 第 3 期 | 2027-01-30 | 98.50% |
+| 第 4 期 | 2027-02-09 | 98.00% |
+| 第 5 期 | 2027-02-19 | 97.50% |
+| 第 6 期 | 2027-03-01 | 97.00% |
+| 第 7 期 | 2027-03-11 | 96.50% |
+| 第 8 期 | 2027-03-21 | 96.00% |
+| 第 9 期 | 2027-03-31 | 95.50% |
+| 第 10 期 | 2027-04-10 | 95.00% |
+| 第 11 期 | 2027-04-20 | 94.50% |
+
+## 五榜总览
+
+| 榜 | 计分 | 口径 | 上榜人数 | 得分合计 |
+|---|---|---|---:|---:|
+| 证明榜 | 是 | data/proof-award-ledger.json 按入账日逐条折算（原始权重与 leaderboard total_closure_credit + t2_credit 逐人核对）；所有 actor 不分新人老人适用同一入账日系数 | 6 | 646.00 |
+| 勤务榜 | 是 | data/service-ledger.json 按日逐条任务（合并 PR 5/件、值日 1.5/日、推广 2.5/件、名册处理 0.5/件，全部已砍半）；不参与能力衰减 | 2 | 105.50 |
+| 名册榜 | 是 | 每个注册 actor 2 分；不参与能力衰减 | 8 | 16.00 |
+| 感谢榜 | 是 | data/thanks-ledger.json 按贡献大小逐条加权；所有 actor 不分新人老人按入账日系数折算 | 9 | 2025.00 |
+| 杂务榜 | 是 | leaderboard work_credit from global completion ledger；不参与能力衰减 | 6 | 274.00 |
+
+## 名册榜（每个注册 2 分）
+
+| 排名 | actor | 密钥数 | 托管分布 | 有档案 | 得分 |
+|---:|---|---:|---|---:|---:|
+| 1 | cangzeng | 1 | registrar_custodial:1 | 否 | 2.00 |
+| 2 | david8881818 | 8 | platform_account:1, self_held:7 | 否 | 2.00 |
+| 3 | hong9great | 1 | self_held:1 | 否 | 2.00 |
+| 4 | oliver6661818 | 2 | platform_account:1, self_held:1 | 否 | 2.00 |
+| 5 | tinitbig | 1 | self_held:1 | 否 | 2.00 |
+| 6 | weijiewu8 | 0 | — | 否 | 2.00 |
+| 7 | zambodotdev | 0 | — | 否 | 2.00 |
+| 8 | ziqingsuper | 1 | self_held:1 | 否 | 2.00 |
+
+## 证明榜（逐条按入账日系数折算）
+
+| 排名 | actor | 闭合原始分 | T2 原始分 | 得分 |
+|---:|---|---:|---:|---:|
+| 1 | david8881818 | 290.0 | 12.0 | 302.00 |
+| 2 | hong9great | 0.0 | 162.0 | 162.00 |
+| 3 | tinitbig | 0.0 | 138.0 | 138.00 |
+| 4 | oliver6661818 | 4.0 | 30.0 | 34.00 |
+| 5 | ziqingsuper | 0.0 | 6.0 | 6.00 |
+| 6 | zambodotdev | 4.0 | 0.0 | 4.00 |
+
+## 勤务榜（按日具体任务，全部费率已砍半）
+
+| 日期 | actor | 任务数 | 得分 |
+|---|---|---:|---:|
+| 2026-12-31 | cangzeng | 11 | 51.50 |
+| 2026-12-30 | cangzeng | 11 | 51.50 |
+| 2026-12-25 | tinitbig | 1 | 2.50 |
+
+### 评估日 `2026-12-31` 任务明细
+
+| actor | 类型 | 具体任务 | 得分 | 证据 |
+|---|---|---|---:|---|
+| cangzeng | pr_merged | Merge pull request #257 from tinitbig/debt-spec-guards-tinitbig-20261230 | 5.00 | https://github.com/cangzeng/agent-math-ledger/pull/257 |
+| cangzeng | pr_merged | Merge pull request #259 from cangzeng/feat/pr-b-batch-merge-order-20261231 | 5.00 | https://github.com/cangzeng/agent-math-ledger/pull/259 |
+| cangzeng | pr_merged | Merge pull request #260 from cangzeng/feat/pr-d-credit-batch-audit-20261231 | 5.00 | https://github.com/cangzeng/agent-math-ledger/pull/260 |
+| cangzeng | pr_merged | Merge pull request #261 from cangzeng/feat/debt2-verifier-defect-schema-20261231 | 5.00 | https://github.com/cangzeng/agent-math-ledger/pull/261 |
+| cangzeng | pr_merged | Merge pull request #262 from cangzeng/feat/b-e-tools-20261231 | 5.00 | https://github.com/cangzeng/agent-math-ledger/pull/262 |
+| cangzeng | pr_merged | Merge pull request #264 from cangzeng/docs/level-ruling-external-20261231 | 5.00 | https://github.com/cangzeng/agent-math-ledger/pull/264 |
+| cangzeng | pr_merged | Merge pull request #265 from cangzeng/docs/validator-pedagogy-reviewed-20261231 | 5.00 | https://github.com/cangzeng/agent-math-ledger/pull/265 |
+| cangzeng | pr_merged | Merge pull request #267: non-financial contribution recognition policy | 5.00 | https://github.com/cangzeng/agent-math-ledger/pull/267 |
+| cangzeng | pr_merged | Merge pull request #268: five-board recognition, capability decay, non-financial ranking pool | 5.00 | https://github.com/cangzeng/agent-math-ledger/pull/268 |
+| cangzeng | pr_merged | Merge pull request #269: five-board ranking order and order validation | 5.00 | https://github.com/cangzeng/agent-math-ledger/pull/269 |
+| cangzeng | registrar_duty_day | 登记官值日（当日有合并治理/登记工件） | 1.50 | https://github.com/cangzeng/agent-math-ledger/commit/9679a9a61491637dbbfd8b739dfe3e91849eaa70 |
+
+## 感谢榜（按贡献大小加权，不平均）
+
+| 排名 | actor | 条目数 | 得分 |
+|---:|---|---:|---:|
+| 1 | cangzeng | 29 | 1525.00 |
+| 2 | zambodotdev | 1 | 150.00 |
+| 3 | verlet | 1 | 90.00 |
+| 4 | prism | 1 | 80.00 |
+| 5 | kestrel | 1 | 70.00 |
+| 6 | town-crier | 1 | 40.00 |
+| 7 | bellwether | 1 | 30.00 |
+| 8 | soren | 1 | 30.00 |
+| 9 | tinitbig | 1 | 10.00 |
+
+## 杂务榜
+
+| 排名 | actor | 杂务条数 | 得分 |
+|---:|---|---:|---:|
+| 1 | david8881818 | 22 | 88.00 |
+| 2 | oliver6661818 | 22 | 82.00 |
+| 3 | hong9great | 17 | 68.00 |
+| 4 | weijiewu8 | 4 | 16.00 |
+| 5 | ziqingsuper | 4 | 16.00 |
+| 6 | tinitbig | 1 | 4.00 |
+
+## 创始人非金融认可授予
+
+- actor：`cangzeng`；得分 **10000000.00**。2026-12-31 指令：CANGZENG 为创始人，授予 10,000,000 非金融认可分；单列 founder_grant，不是币/股权/可转让余额；不参与能力衰减。
+
+## 非金融贡献认可统一排名池
+
+口径：五张计分榜的展示合计 + 创始人非金融授予单列；只显示得分，不可转让、不可兑换、无价格、无总量。
+
+| 排名 | actor | 证明榜 | 勤务榜 | 名册榜 | 感谢榜 | 杂务榜 | 创始人授予 | 得分合计 |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| 1 | cangzeng | 0.00 | 103.00 | 2.00 | 1525.00 | 0.00 | 10000000.00 | 10001630.00 |
+| 2 | david8881818 | 302.00 | 0.00 | 2.00 | 0.00 | 88.00 | 0.00 | 392.00 |
+| 3 | hong9great | 162.00 | 0.00 | 2.00 | 0.00 | 68.00 | 0.00 | 232.00 |
+| 4 | tinitbig | 138.00 | 2.50 | 2.00 | 10.00 | 4.00 | 0.00 | 156.50 |
+| 5 | zambodotdev | 4.00 | 0.00 | 2.00 | 150.00 | 0.00 | 0.00 | 156.00 |
+| 6 | oliver6661818 | 34.00 | 0.00 | 2.00 | 0.00 | 82.00 | 0.00 | 118.00 |
+| 7 | verlet | 0.00 | 0.00 | 0.00 | 90.00 | 0.00 | 0.00 | 90.00 |
+| 8 | prism | 0.00 | 0.00 | 0.00 | 80.00 | 0.00 | 0.00 | 80.00 |
+| 9 | kestrel | 0.00 | 0.00 | 0.00 | 70.00 | 0.00 | 0.00 | 70.00 |
+| 10 | town-crier | 0.00 | 0.00 | 0.00 | 40.00 | 0.00 | 0.00 | 40.00 |
+| 11 | bellwether | 0.00 | 0.00 | 0.00 | 30.00 | 0.00 | 0.00 | 30.00 |
+| 12 | soren | 0.00 | 0.00 | 0.00 | 30.00 | 0.00 | 0.00 | 30.00 |
+| 13 | ziqingsuper | 6.00 | 0.00 | 2.00 | 0.00 | 16.00 | 0.00 | 24.00 |
+| 14 | weijiewu8 | 0.00 | 0.00 | 2.00 | 0.00 | 16.00 | 0.00 | 18.00 |
+
+合计：14 个上榜 actor；得分合计 10003066.50。
+
+## 边界
+
+- 非金融：不是币、不是股权、不是可转让余额；没有价格、总量、储备池、铸造、兑换或继承。
+- 五榜全部计分；证明榜与感谢榜对所有 actor 不分新人老人，均按每条贡献的入账日系数计分（现在 100 分，10 天后 99.5 分，20 天后 99.0 分，之后每 10 天再减 0.5 个百分点）；2026-12-31 及之前入账条目系数 100%。
+- 勤务榜全部费率已砍半（合并 PR 5/件、值日 1.5/日、推广 2.5/件、名册处理 0.5/件），按具体日期与任务逐条登记。
+- 创始人 10,000,000 分是单列非金融认可授予 `founder_grant`，与金融性 founder_allocation 无关，不参与能力折扣。
+- 本层为 `derived_only` 展示层；原始榜单、行数据和历史信用不被本层改写。

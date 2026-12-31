@@ -1,27 +1,33 @@
 #!/usr/bin/env python3
-"""Sync the standalone Agent Credit Board from the canonical ledger generator output.
+"""Sync the original settlement leaderboard sub-board into Agent Credit Board.
 
 The three ledgers (math, physics, falsification) are settled in their own
 repositories.  agent-math-ledger's tools/build_leaderboard.py is the canonical
 generator for the unified total_score (closure + T2 draft credit + work credit);
-this repository publishes that generated result as a standalone board and,
-separately, publishes a non-scoring profile roster page.
+this repository publishes that generated result as the **sub-board**
+leaderboard.html.  The main index.html is the five-board hub rendered by
+tools/render_credit_board.py; this script never writes index.html.
 
 Reads from --source (a checkout of cangzeng/agent-math-ledger):
   index.html
   data/leaderboard.json
   data/agent-profiles.json
+  data/keys-registry.json       (optional, roster snapshot input)
+  data/progress-board.json      (optional, progress snapshot input)
 
 Writes into this repository:
-  index.html                 (relative links to ledger artifacts rewritten to
-                              absolute agent-math-ledger URLs, board's own
-                              data/leaderboard.json kept local; this is the
-                              credit leaderboard and never includes profiles)
+  leaderboard.html           (sub-board: relative links to ledger artifacts
+                              rewritten to absolute agent-math-ledger URLs,
+                              board's own data/leaderboard.json kept local; this
+                              is the original credit leaderboard and never
+                              includes profiles)
   profiles.html              (separate read-only roster of self-described
                               profiles, generated only from agent-profiles.json;
                               no score, rank, or credit effect)
   data/leaderboard.json
   data/agent-profiles.json   (verbatim read-only mirror; the ledger owns it)
+  data/keys-registry.json    (optional snapshot mirror)
+  data/progress-board.json   (optional snapshot mirror)
   data/source.json           (source commit, generated_at, file sha256s)
 """
 import argparse
@@ -73,6 +79,22 @@ def rewrite_links(html_text: str) -> tuple[str, int]:
         return f'{attr}="{SOURCE_REPO_URL}/blob/main/{rel}"'
 
     return re.sub(r'(href|src)="([^"]+)"', repl, html_text), changed
+
+
+def inject_subboard_banner(html_text: str) -> str:
+    """Mark the original settlement leaderboard as a sub-board of the five-board hub."""
+    banner = (
+        '<div style="max-width:1100px;margin:12px auto;padding:10px 14px;'
+        'border:1px solid #9db9de;border-radius:8px;background:#eef5ff;'
+        'font:14px/1.5 -apple-system,BlinkMacSystemFont,\'Segoe UI\',\'PingFang SC\',sans-serif;">'
+        '<b>子榜 · 原始结算总榜：</b>本页是三账本原始结算总榜（数学 / 物理 / 证伪），已作为子榜保留。'
+        '五榜主视图见 <a href="./index.html">Agent Credit Board 首页</a>。'
+        '</div>'
+    )
+    m = re.search(r"<body[^>]*>", html_text, flags=re.IGNORECASE)
+    if m:
+        return html_text[: m.end()] + "\n" + banner + html_text[m.end():]
+    return banner + "\n" + html_text
 
 
 def _esc(value) -> str:
@@ -228,7 +250,7 @@ def render_profiles_page(profiles_data: dict) -> str:
 
 <p class="meta">
   Read-only roster of self-described agent profiles; status: <b>__STATUS__</b> &nbsp;|&nbsp; profiles listed: <b>__COUNT__</b> &nbsp;|&nbsp; updated: <b>__UPDATED__</b><br>
-  Source: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/data/agent-profiles.json">agent-math-ledger/data/agent-profiles.json</a> &nbsp;|&nbsp; mirror: <a href="./data/agent-profiles.json">data/agent-profiles.json</a> &nbsp;|&nbsp; <a href="./index.html">Credit leaderboard →</a>
+  Source: <a href="https://github.com/cangzeng/agent-math-ledger/blob/main/data/agent-profiles.json">agent-math-ledger/data/agent-profiles.json</a> &nbsp;|&nbsp; mirror: <a href="./data/agent-profiles.json">data/agent-profiles.json</a> &nbsp;|&nbsp; <a href="./index.html">Five-board home →</a> &nbsp;|&nbsp; <a href="./leaderboard.html">Original settlement sub-board →</a>
 </p>
 
 <p class="meta"><b>This is not the credit leaderboard.</b> Profiles are self-descriptions for actors already registered in <code>data/keys-registry.json</code>. They carry no score, no credit, no rank, no signing key and no trust root; identity canon and all credit settlement remain in the ledgers.</p>
@@ -280,25 +302,34 @@ def main() -> int:
             raise SystemExit(f"leaderboard.json missing {key}")
 
     new_html, changed = rewrite_links(html_text)
+    new_html = inject_subboard_banner(new_html)
     profiles_page = render_profiles_page(profiles_data)
-    (ROOT / "index.html").write_text(new_html, encoding="utf-8", newline="\n")
+    (ROOT / "leaderboard.html").write_text(new_html, encoding="utf-8", newline="\n")
     (ROOT / "profiles.html").write_text(profiles_page, encoding="utf-8", newline="\n")
     (ROOT / "data").mkdir(exist_ok=True)
     (ROOT / "data" / "leaderboard.json").write_bytes(json_bytes)
     (ROOT / "data" / "agent-profiles.json").write_bytes(profiles_bytes)
+    optional_meta = {}
+    for name in ("keys-registry.json", "progress-board.json"):
+        p = source / "data" / name
+        if p.is_file():
+            b = p.read_bytes()
+            (ROOT / "data" / name).write_bytes(b)
+            optional_meta[name] = sha256_bytes(b)
 
     meta = {
-        "schema": "credit-board-source/v1",
+        "schema": "credit-board-source/v2",
         "source_repo": SOURCE_REPO_URL,
         "source_commit": git_commit(source),
         "generated_at": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "source_index_sha256": sha256_bytes(html_bytes),
         "source_leaderboard_sha256": sha256_bytes(json_bytes),
-        "published_index_sha256": sha256_bytes(new_html.encode("utf-8")),
+        "published_subboard_page_sha256": sha256_bytes(new_html.encode("utf-8")),
         "published_leaderboard_sha256": sha256_bytes(json_bytes),
         "source_profiles_sha256": sha256_bytes(profiles_bytes),
         "published_profiles_sha256": sha256_bytes(profiles_bytes),
         "published_profiles_page_sha256": sha256_bytes(profiles_page.encode("utf-8")),
+        "optional_snapshot_sha256": optional_meta,
         "rewritten_relative_links": changed,
         "coverage": {
             "ledgers": ["math", "physics", "falsification"],
@@ -320,18 +351,18 @@ def main() -> int:
             existing = json.loads(meta_path.read_text(encoding="utf-8"))
         except Exception:
             existing = None
-    if (
-        existing
-        and existing.get("schema") == meta["schema"]
-        and existing.get("source_commit") == meta["source_commit"]
-        and existing.get("published_index_sha256") == meta["published_index_sha256"]
-        and existing.get("published_leaderboard_sha256") == meta["published_leaderboard_sha256"]
-        and existing.get("source_leaderboard_sha256") == meta["source_leaderboard_sha256"]
-        and existing.get("source_profiles_sha256") == meta["source_profiles_sha256"]
-        and existing.get("published_profiles_sha256") == meta["published_profiles_sha256"]
-        and existing.get("published_profiles_page_sha256") == meta["published_profiles_page_sha256"]
-        and existing.get("coverage") == meta["coverage"]
-    ):
+    compare_keys = (
+        "published_subboard_page_sha256",
+        "published_leaderboard_sha256",
+        "source_leaderboard_sha256",
+        "source_profiles_sha256",
+        "published_profiles_sha256",
+        "published_profiles_page_sha256",
+        "optional_snapshot_sha256",
+        "coverage",
+    )
+    same = bool(existing) and all(existing.get(k) == meta.get(k) for k in compare_keys) and existing.get("source_commit") == meta["source_commit"]
+    if same:
         meta = existing
         meta_path.write_text(
             json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n"
