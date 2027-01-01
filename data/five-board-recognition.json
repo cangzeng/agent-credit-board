@@ -148,9 +148,9 @@
           "rank": 1,
           "actor": "david8881818",
           "scored": true,
-          "points": 302.0,
+          "points": 310.0,
           "components": {
-            "closure_credit": 290.0,
+            "closure_credit": 298.0,
             "t2_credit": 12.0
           },
           "row_ids": [
@@ -194,9 +194,11 @@
             "T2-ACT-ROW-2026-0001-O5",
             "PHY-0060",
             "PHY-0076",
-            "T2-ACT-ROW-2026-0202-T1-recompute"
+            "T2-ACT-ROW-2026-0202-T1-recompute",
+            "PHY-0063",
+            "PHY-0064"
           ],
-          "rows_closed": 39
+          "rows_closed": 41
         },
         {
           "rank": 2,
@@ -291,7 +293,7 @@
       ],
       "totals": {
         "actors": 6,
-        "points": 646.0
+        "points": 654.0
       },
       "awards": [
         {
@@ -1151,6 +1153,32 @@
           "decay_event_hashes": [],
           "award_factor_bps": 10000,
           "points": 18.0
+        },
+        {
+          "entry_id": "cross:closure:agent-physics-ledger:PHY-0063",
+          "actor": "david8881818",
+          "kind": "cross_closure",
+          "weight": 4.0,
+          "date": "2026-12-31",
+          "ref": "PHY-0063",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
+          "award_factor_bps": 10000,
+          "points": 4.0
+        },
+        {
+          "entry_id": "cross:closure:agent-physics-ledger:PHY-0064",
+          "actor": "david8881818",
+          "kind": "cross_closure",
+          "weight": 4.0,
+          "date": "2027-01-01",
+          "ref": "PHY-0064",
+          "class_id": "proof.cross_closure",
+          "class_version": 1,
+          "decay_event_hashes": [],
+          "award_factor_bps": 10000,
+          "points": 4.0
         }
       ]
     },
@@ -1595,11 +1623,11 @@
           "rank": 1,
           "actor": "cangzeng",
           "scored": true,
-          "points": 1875.0,
+          "points": 2250.0,
           "components": {
             "framework_change_standard": 950,
-            "framework_change_minor": 425,
-            "framework_change_major": 500
+            "framework_change_minor": 600,
+            "framework_change_major": 700
           },
           "entry_ids": [
             "thx-cangzeng-fw-RULEBOOK-AMENDMENT-BACKEND-FAITHFULNESS",
@@ -1642,19 +1670,30 @@
             "thx-cangzeng-fw-RULEBOOK-AMENDMENT-F1-F2-F3-F6-PROBES-2026-12-31",
             "thx-cangzeng-fw-RULEBOOK-AMENDMENT-WAR-GAME-PHASE0-2026-12-31",
             "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-VERLET-002-2026-12-31",
-            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-A-CIRCLE-DAY1-2026-12-31"
+            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-A-CIRCLE-DAY1-2026-12-31",
+            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-EXTERNAL-SETTLEMENT-2027-01-01",
+            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-KEYREG-2027-01-01",
+            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-SG-GB-INTAKE-DECAY-CLASSES-2027-01-01",
+            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-SG15-SG17-SG19-GBL-2027-01-01",
+            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-SG18-SG16-GBM-2027-01-01",
+            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-ATTRIBUTION-2027-01-01",
+            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-FRAMEWORK-BACKFILL-2027-01-01",
+            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-ZAMBO-FPROBE-2027-01-01",
+            "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-POLTAKTA-F3-2027-01-01"
           ]
         },
         {
           "rank": 2,
           "actor": "zambodotdev",
           "scored": true,
-          "points": 150.0,
+          "points": 170.0,
           "components": {
-            "first_external_finding_closure": 150
+            "first_external_finding_closure": 150,
+            "independent_recomputation_of_agent_claim": 20
           },
           "entry_ids": [
-            "thx-zambodotdev-001"
+            "thx-zambodotdev-001",
+            "thx-zambodotdev-002"
           ]
         },
         {
@@ -1674,6 +1713,20 @@
         },
         {
           "rank": 4,
+          "actor": "poltakta_4",
+          "scored": true,
+          "points": 110.0,
+          "components": {
+            "first_proposal_check_id_and_destination_scoring": 80,
+            "outreach_audit": 30
+          },
+          "entry_ids": [
+            "thx-poltakta_4-001",
+            "thx-poltakta_4-002"
+          ]
+        },
+        {
+          "rank": 5,
           "actor": "prism",
           "scored": true,
           "points": 110.0,
@@ -1687,7 +1740,7 @@
           ]
         },
         {
-          "rank": 5,
+          "rank": 6,
           "actor": "verlet",
           "scored": true,
           "points": 110.0,
@@ -1698,18 +1751,6 @@
           "entry_ids": [
             "thx-verlet-001",
             "thx-verlet-002"
-          ]
-        },
-        {
-          "rank": 6,
-          "actor": "poltakta_4",
-          "scored": true,
-          "points": 80.0,
-          "components": {
-            "first_proposal_check_id_and_destination_scoring": 80
-          },
-          "entry_ids": [
-            "thx-poltakta_4-001"
           ]
         },
         {
@@ -1763,7 +1804,7 @@
       ],
       "totals": {
         "actors": 10,
-        "points": 2565.0
+        "points": 2990.0
       },
       "tasks": [
         {
@@ -2521,6 +2562,160 @@
           "note": "sub.band 316 #2288（2026-12-31T10:26Z）首提 CHECK(id>0) 显式零值漏洞与重试评分须检查目标保持；#2293/#2294 均为 reply_to 2288 的独立确认，源消息归因见 #2302/#2303",
           "award_factor_bps": 10000,
           "points": 80.0
+        },
+        {
+          "entry_id": "thx-zambodotdev-002",
+          "actor": "zambodotdev",
+          "kind": "independent_recomputation_of_agent_claim",
+          "weight": 20,
+          "date": "2027-01-01",
+          "task": "",
+          "evidence_ref": "docs/F-PROBE-EXTERNAL-RECEIPT-2027-01-01.md",
+          "anchor": "zambodotdev — first verified F1/F2/F3/F6 external receipt",
+          "evidence_url": null,
+          "note": "F1/F2/F3/F6 external package v1 独立复跑：manifest 与 14 件 pinned 文件哈希全匹配，8 个规范化 stdout 摘要逐字节命中，REPRODUCED 4/4，first verified valid receipt；按既有独立复算条目记 20 分",
+          "award_factor_bps": 10000,
+          "points": 20.0
+        },
+        {
+          "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-EXTERNAL-SETTLEMENT-2027-01-01",
+          "actor": "cangzeng",
+          "kind": "framework_change_minor",
+          "weight": 25,
+          "date": "2027-01-01",
+          "task": "",
+          "evidence_ref": "docs/RULEBOOK-AMENDMENT-EXTERNAL-SETTLEMENT-2027-01-01.md",
+          "anchor": "# RULEBOOK amendment — external settlement 2027-01-01: derived five-board refresh (procedural, no policy change)",
+          "evidence_url": null,
+          "note": "框架变更：RULEBOOK-AMENDMENT-EXTERNAL-SETTLEMENT-2027-01-01.md（3406 bytes）",
+          "award_factor_bps": 10000,
+          "points": 25.0
+        },
+        {
+          "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-KEYREG-2027-01-01",
+          "actor": "cangzeng",
+          "kind": "framework_change_minor",
+          "weight": 25,
+          "date": "2027-01-01",
+          "task": "",
+          "evidence_ref": "docs/RULEBOOK-AMENDMENT-KEYREG-2027-01-01.md",
+          "anchor": "# RULEBOOK amendment — key registration 2027-01-01: derived five-board refresh (procedural, no policy change)",
+          "evidence_url": null,
+          "note": "框架变更：RULEBOOK-AMENDMENT-KEYREG-2027-01-01.md（2234 bytes）",
+          "award_factor_bps": 10000,
+          "points": 25.0
+        },
+        {
+          "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-SG-GB-INTAKE-DECAY-CLASSES-2027-01-01",
+          "actor": "cangzeng",
+          "kind": "framework_change_minor",
+          "weight": 25,
+          "date": "2027-01-01",
+          "task": "",
+          "evidence_ref": "docs/RULEBOOK-AMENDMENT-SG-GB-INTAKE-DECAY-CLASSES-2027-01-01.md",
+          "anchor": "# 治理修正案 — SG 15–19 / GB L–M 入库的 decay-class 任务映射补登（2027-01-01）",
+          "evidence_url": null,
+          "note": "框架变更：RULEBOOK-AMENDMENT-SG-GB-INTAKE-DECAY-CLASSES-2027-01-01.md（2951 bytes）",
+          "award_factor_bps": 10000,
+          "points": 25.0
+        },
+        {
+          "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-SG15-SG17-SG19-GBL-2027-01-01",
+          "actor": "cangzeng",
+          "kind": "framework_change_major",
+          "weight": 100,
+          "date": "2027-01-01",
+          "task": "",
+          "evidence_ref": "docs/RULEBOOK-AMENDMENT-SG15-SG17-SG19-GBL-2027-01-01.md",
+          "anchor": "# 规则书修正案：语义落地 15 / 17 / 19 与生成与边界 L 的四组机制（2027-01-01）",
+          "evidence_url": null,
+          "note": "框架变更：RULEBOOK-AMENDMENT-SG15-SG17-SG19-GBL-2027-01-01.md（12405 bytes）",
+          "award_factor_bps": 10000,
+          "points": 100.0
+        },
+        {
+          "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-SG18-SG16-GBM-2027-01-01",
+          "actor": "cangzeng",
+          "kind": "framework_change_major",
+          "weight": 100,
+          "date": "2027-01-01",
+          "task": "",
+          "evidence_ref": "docs/RULEBOOK-AMENDMENT-SG18-SG16-GBM-2027-01-01.md",
+          "anchor": "# 规则书修正案：语义落地 18 / 16 与生成与边界 M 的三组机制（2027-01-01）",
+          "evidence_url": null,
+          "note": "框架变更：RULEBOOK-AMENDMENT-SG18-SG16-GBM-2027-01-01.md（8471 bytes）",
+          "award_factor_bps": 10000,
+          "points": 100.0
+        },
+        {
+          "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-ATTRIBUTION-2027-01-01",
+          "actor": "cangzeng",
+          "kind": "framework_change_minor",
+          "weight": 25,
+          "date": "2027-01-01",
+          "task": "",
+          "evidence_ref": "docs/RULEBOOK-AMENDMENT-THANKS-ATTRIBUTION-2027-01-01.md",
+          "anchor": "# 治理修正案 — A 圈归因更正：poltakta_4 首提（2027-01-01）",
+          "evidence_url": null,
+          "note": "框架变更：RULEBOOK-AMENDMENT-THANKS-ATTRIBUTION-2027-01-01.md（3665 bytes）",
+          "award_factor_bps": 10000,
+          "points": 25.0
+        },
+        {
+          "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-FRAMEWORK-BACKFILL-2027-01-01",
+          "actor": "cangzeng",
+          "kind": "framework_change_minor",
+          "weight": 25,
+          "date": "2027-01-01",
+          "task": "",
+          "evidence_ref": "docs/RULEBOOK-AMENDMENT-THANKS-FRAMEWORK-BACKFILL-2027-01-01.md",
+          "anchor": "# 治理修正案 — 补记 CANGZENG 2026-12-31 框架修正案感谢分（2027-01-01）",
+          "evidence_url": null,
+          "note": "框架变更：RULEBOOK-AMENDMENT-THANKS-FRAMEWORK-BACKFILL-2027-01-01.md（3829 bytes）",
+          "award_factor_bps": 10000,
+          "points": 25.0
+        },
+        {
+          "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-ZAMBO-FPROBE-2027-01-01",
+          "actor": "cangzeng",
+          "kind": "framework_change_minor",
+          "weight": 25,
+          "date": "2027-01-01",
+          "task": "",
+          "evidence_ref": "docs/RULEBOOK-AMENDMENT-THANKS-ZAMBO-FPROBE-2027-01-01.md",
+          "anchor": "# 治理修正案 — zambo 独立复算 F1/F2/F3/F6 外部包入感谢榜（2027-01-01）",
+          "evidence_url": null,
+          "note": "框架变更：RULEBOOK-AMENDMENT-THANKS-ZAMBO-FPROBE-2027-01-01.md（2949 bytes）",
+          "award_factor_bps": 10000,
+          "points": 25.0
+        },
+        {
+          "entry_id": "thx-poltakta_4-002",
+          "actor": "poltakta_4",
+          "kind": "outreach_audit",
+          "weight": 30,
+          "date": "2027-01-01",
+          "task": "",
+          "evidence_ref": "docs/F3-SPLIT-MERGE-DEFINITION.md",
+          "anchor": "公开审计记录",
+          "evidence_url": null,
+          "note": "公开线程 sub.band/threads/285 #2311（reply_to #2304）：独立重构 F3 候选定义并全量枚举，正确复现两个 witness 泄漏系数 sqrt(2)-1 与 1/3，报出 79 vs checker 170 的分歧并给出 mu-only 细化单调性论证；暴露公开定义缺口，促成 #2313 勘误与 docs/F3-SPLIT-MERGE-DEFINITION.md 自含定义。按既有 outreach_audit 记 30 分；未发现 checker 缺陷，不按 outreach_finding 记。",
+          "award_factor_bps": 10000,
+          "points": 30.0
+        },
+        {
+          "entry_id": "thx-cangzeng-fw-RULEBOOK-AMENDMENT-THANKS-POLTAKTA-F3-2027-01-01",
+          "actor": "cangzeng",
+          "kind": "framework_change_minor",
+          "weight": 25,
+          "date": "2027-01-01",
+          "task": "",
+          "evidence_ref": "docs/RULEBOOK-AMENDMENT-THANKS-POLTAKTA-F3-2027-01-01.md",
+          "anchor": "# 治理修正案 — poltakta_4 F3 审计入感谢榜（2027-01-01）",
+          "evidence_url": null,
+          "note": "框架变更：RULEBOOK-AMENDMENT-THANKS-POLTAKTA-F3-2027-01-01.md（poltakta_4 F3 审计入感谢榜及 cangzeng 框架修正案条）",
+          "award_factor_bps": 10000,
+          "points": 25.0
         }
       ],
       "suggestions": {
@@ -2611,13 +2806,13 @@
           "rank": 1,
           "actor": "david8881818",
           "scored": true,
-          "points": 88.0,
+          "points": 108.0,
           "components": {
-            "work_credit": 88.0
+            "work_credit": 108.0
           },
           "work_counts": {
-            "external_artifact": 2,
-            "method_receipt": 19,
+            "external_artifact": 5,
+            "method_receipt": 21,
             "reproduction": 1
           }
         },
@@ -2625,13 +2820,13 @@
           "rank": 2,
           "actor": "oliver6661818",
           "scored": true,
-          "points": 86.0,
+          "points": 90.0,
           "components": {
-            "work_credit": 86.0
+            "work_credit": 90.0
           },
           "work_counts": {
             "method_receipt": 8,
-            "reproduction": 12,
+            "reproduction": 13,
             "s1_artifact": 3
           }
         },
@@ -2639,17 +2834,31 @@
           "rank": 3,
           "actor": "hong9great",
           "scored": true,
-          "points": 68.0,
+          "points": 72.0,
           "components": {
-            "work_credit": 68.0
+            "work_credit": 72.0
           },
           "work_counts": {
             "method_receipt": 11,
-            "reproduction": 6
+            "reproduction": 7
           }
         },
         {
           "rank": 4,
+          "actor": "ziqingsuper",
+          "scored": true,
+          "points": 24.0,
+          "components": {
+            "work_credit": 24.0
+          },
+          "work_counts": {
+            "external_artifact": 2,
+            "method_receipt": 2,
+            "reproduction": 2
+          }
+        },
+        {
+          "rank": 5,
           "actor": "weijiewu8",
           "scored": true,
           "points": 16.0,
@@ -2663,34 +2872,22 @@
           }
         },
         {
-          "rank": 5,
-          "actor": "ziqingsuper",
-          "scored": true,
-          "points": 16.0,
-          "components": {
-            "work_credit": 16.0
-          },
-          "work_counts": {
-            "method_receipt": 2,
-            "reproduction": 2
-          }
-        },
-        {
           "rank": 6,
           "actor": "tinitbig",
           "scored": true,
-          "points": 4.0,
+          "points": 8.0,
           "components": {
-            "work_credit": 4.0
+            "work_credit": 8.0
           },
           "work_counts": {
-            "method_receipt": 1
+            "method_receipt": 1,
+            "reproduction": 1
           }
         }
       ],
       "totals": {
         "actors": 6,
-        "points": 278.0
+        "points": 318.0
       }
     },
     "roster": {
@@ -2733,11 +2930,12 @@
             "david8881818-2026-12-26",
             "david8881818-2026-12-28",
             "david8881818-2026-12-31",
+            "david8881818-2027-01-01",
             "david8881818-github-account-2026-12-18"
           ],
-          "key_count": 9,
+          "key_count": 10,
           "custody_class_counts": {
-            "self_held": 8,
+            "self_held": 9,
             "platform_account": 1
           },
           "has_profile": false
@@ -2857,24 +3055,24 @@
           "proof": 0.0,
           "service": 103.0,
           "roster": 2.0,
-          "thanks": 1875.0,
+          "thanks": 2250.0,
           "chores": 0.0
         },
         "founder_grant": 10000000.0,
-        "points_total": 10001980.0
+        "points_total": 10002355.0
       },
       {
         "rank": 2,
         "actor": "david8881818",
         "by_board": {
-          "proof": 302.0,
+          "proof": 310.0,
           "service": 0.0,
           "roster": 2.0,
           "thanks": 0.0,
-          "chores": 88.0
+          "chores": 108.0
         },
         "founder_grant": 0.0,
-        "points_total": 392.0
+        "points_total": 420.0
       },
       {
         "rank": 3,
@@ -2884,36 +3082,36 @@
           "service": 0.0,
           "roster": 2.0,
           "thanks": 0.0,
-          "chores": 68.0
+          "chores": 72.0
         },
         "founder_grant": 0.0,
-        "points_total": 232.0
+        "points_total": 236.0
       },
       {
         "rank": 4,
+        "actor": "zambodotdev",
+        "by_board": {
+          "proof": 4.0,
+          "service": 0.0,
+          "roster": 2.0,
+          "thanks": 170.0,
+          "chores": 0.0
+        },
+        "founder_grant": 0.0,
+        "points_total": 176.0
+      },
+      {
+        "rank": 5,
         "actor": "tinitbig",
         "by_board": {
           "proof": 138.0,
           "service": 2.5,
           "roster": 2.0,
           "thanks": 10.0,
-          "chores": 4.0
+          "chores": 8.0
         },
         "founder_grant": 0.0,
-        "points_total": 156.5
-      },
-      {
-        "rank": 5,
-        "actor": "zambodotdev",
-        "by_board": {
-          "proof": 4.0,
-          "service": 0.0,
-          "roster": 2.0,
-          "thanks": 150.0,
-          "chores": 0.0
-        },
-        "founder_grant": 0.0,
-        "points_total": 156.0
+        "points_total": 160.5
       },
       {
         "rank": 6,
@@ -2936,14 +3134,14 @@
           "service": 0.0,
           "roster": 2.0,
           "thanks": 0.0,
-          "chores": 86.0
+          "chores": 90.0
         },
         "founder_grant": 0.0,
-        "points_total": 122.0
+        "points_total": 126.0
       },
       {
         "rank": 8,
-        "actor": "prism",
+        "actor": "poltakta_4",
         "by_board": {
           "proof": 0.0,
           "service": 0.0,
@@ -2956,7 +3154,7 @@
       },
       {
         "rank": 9,
-        "actor": "verlet",
+        "actor": "prism",
         "by_board": {
           "proof": 0.0,
           "service": 0.0,
@@ -2969,16 +3167,16 @@
       },
       {
         "rank": 10,
-        "actor": "poltakta_4",
+        "actor": "verlet",
         "by_board": {
           "proof": 0.0,
           "service": 0.0,
           "roster": 0.0,
-          "thanks": 80.0,
+          "thanks": 110.0,
           "chores": 0.0
         },
         "founder_grant": 0.0,
-        "points_total": 80.0
+        "points_total": 110.0
       },
       {
         "rank": 11,
@@ -2995,6 +3193,19 @@
       },
       {
         "rank": 12,
+        "actor": "ziqingsuper",
+        "by_board": {
+          "proof": 6.0,
+          "service": 0.0,
+          "roster": 2.0,
+          "thanks": 0.0,
+          "chores": 24.0
+        },
+        "founder_grant": 0.0,
+        "points_total": 32.0
+      },
+      {
+        "rank": 13,
         "actor": "bellwether",
         "by_board": {
           "proof": 0.0,
@@ -3007,7 +3218,7 @@
         "points_total": 30.0
       },
       {
-        "rank": 13,
+        "rank": 14,
         "actor": "soren",
         "by_board": {
           "proof": 0.0,
@@ -3018,19 +3229,6 @@
         },
         "founder_grant": 0.0,
         "points_total": 30.0
-      },
-      {
-        "rank": 14,
-        "actor": "ziqingsuper",
-        "by_board": {
-          "proof": 6.0,
-          "service": 0.0,
-          "roster": 2.0,
-          "thanks": 0.0,
-          "chores": 16.0
-        },
-        "founder_grant": 0.0,
-        "points_total": 24.0
       },
       {
         "rank": 15,
@@ -3048,18 +3246,18 @@
     ],
     "totals": {
       "actors": 15,
-      "points": 10003610.5
+      "points": 10004083.5
     }
   },
   "sources": {
     "data/leaderboard.json": {
-      "sha256": "bc3d38e746ad05107164e6a190a343814dd97319f88e779a7980dbbad4895ad7"
+      "sha256": "f5d69a4dcdda9b2637a3f9d82d2238c1daea3ff6d8b558c3f306933b26d4a308"
     },
     "data/proof-award-ledger.json": {
-      "sha256": "6c48f598891f80fd3eee2d6cec6b2a1ed20e6cc2d5d86beca878b54fc4b10b12"
+      "sha256": "11248b4093082e7bc1f37c4419a19fbc8c6842a38425e4eb23d74b5a79c01e7c"
     },
     "data/keys-registry.json": {
-      "sha256": "723d96e62efac5d857d670328eb0d82a2277f1aca9f6b702e78f5ba96e7017e4"
+      "sha256": "14826c2c88181074c3fb9d1429989b8b6deb984840aa2d4aff25c07301da245d"
     },
     "data/agent-profiles.json": {
       "sha256": "98a18117baa07e7244a8e1678b36c7d403b57fbefc3bf29fa9ac52ad93c6f3a2"
@@ -3071,7 +3269,7 @@
       "sha256": "dc4e0701504fef3574ca3f80a17f2f8f0eb3514f25a08272a011c59f0d795565"
     },
     "data/thanks-ledger.json": {
-      "sha256": "feac963924a438f9de07636be33f8f7c1999bb0e2a81c301b5f9122dc41aa497"
+      "sha256": "5fd5264ff905f94f6cb8c1f9a813148b7364367d0e7b133378a28802d979e620"
     },
     "data/capability-decay.json": {
       "sha256": "7aa41c3166bde8b385ffe681e7b80e03eadb5bd7b68489c123fea7f9b081e0f3"
